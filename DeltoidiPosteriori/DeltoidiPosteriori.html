@@ -1,72 +1,203 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8"/>
+  <meta charset="UTF-8">
   <title>Deltoidi posteriori</title>
   <style>
-    body { margin: 0; padding: 0; background-color: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="Alzate posteriori sdraiato su panca (manubri)">
-    <img src="image002.gif" alt="Rematore posteriore sdraiato su panca (manubri)">
-    <img src="image003.gif" alt="Rematore posteriore sdraiato (variante)">
-    <img src="image004.gif" alt="Croci inverse sdraiato su fianco (manubrio)">
-    <img src="image005.gif" alt="Croci inverse sdraiato su fianco 2">
-    <img src="image006.gif" alt="Croci inverse un braccio su fianco">
-    <img src="image007.gif" alt="Rematore posteriore manubri (in piedi)">
-    <img src="image008.gif" alt="Alzate laterali a 90° (in piedi)">
-    <img src="image009.gif" alt="Alzate laterali a 90° seduto">
-    <img src="image010.gif" alt="Rematore posteriore su panca inclinata (Macchina)">
-    <img src="image011.gif" alt="Alzate posteriori sdraiato (Macchina Hammer)">
-    <img src="image012.gif" alt="Croci inverse sdraiato (Macchina)">
-    <img src="image013.gif" alt="Croci inverse macchina presa prona">
-    <img src="image014.gif" alt="Rematore posteriore (Macchina Hammer)">
-    <img src="image015.gif" alt="Croci inverse su macchina per laterali">
-    <img src="image016.gif" alt="Alzate posteriori (Macchina Hammer)">
-    <img src="image017.gif" alt="Croci inverse seduto (Macchina)">
-    <img src="image018.gif" alt="Croci inverse seduto presa parallela">
-    <img src="image019.gif" alt="Croci inverse alla Pectoral Machine (Peck Deck)">
-    <img src="image020.gif" alt="Rematore posteriore seduto (Macchina)">
-    <img src="image021.gif" alt="Alzate posteriori seduto (Macchina)">
-    <img src="image022.gif" alt="Croci inverse seduto presa parallela (Macchina)">
-    <img src="image023.gif" alt="Rematore T-Bar gomiti larghi (Posteriori)">
-    <img src="image024.gif" alt="Rematore posteriore al Multipower">
-    <img src="image025.gif" alt="Rematore posteriore sdraiato con bilanciere">
-    <img src="image026.gif" alt="Alzate posteriori con bilanciere">
-    <img src="image027.gif" alt="Rematore posteriore con bilanciere (Gomiti larghi)">
-    <img src="image028.gif" alt="Trazioni inverse orizzontali (fianchi)">
-    <img src="image029.gif" alt="Trazioni inverse orizzontali (spalle)">
-    <img src="image030.gif" alt="Trazioni inverse orizzontali alte">
-    <img src="image031.gif" alt="Alzate a 90° ai cavi (busto flesso)">
-    <img src="image032.gif" alt="Croci inverse incrociate un braccio ai cavi">
-    <img src="image033.gif" alt="Rematore posteriore un braccio ai cavi">
-    <img src="image034.gif" alt="Tirate posteriori ai cavi (Face Pull variante)">
-    <img src="image035.gif" alt="Rematore posteriore ai cavi">
-    <img src="image036.gif" alt="Rematore posteriore ai cavi con maniglie">
-    <img src="image037.gif" alt="Alzate posteriori ai cavi">
-    <img src="image038.gif" alt="Tirate posteriori seduto ai cavi">
-    <img src="image039.gif" alt="Rematore posteriore seduto ai cavi">
-    <img src="image040.gif" alt="Alzate posteriori seduto ai cavi">
-    <img src="image041.gif" alt="Croci inverse in piedi ai cavi incrociati">
-    <img src="image042.gif" alt="Croci inverse in piedi ai cavi">
-    <img src="image043.gif" alt="Rematore posteriore in piedi ai cavi">
-    <img src="image044.gif" alt="Tirate posteriori supine ai cavi">
-    <img src="TirateLatCavoAlto.gif" alt="Tirate laterali cavo alto (Face Pull monolaterale)">
-    <img src="Croci%20inverse%20un%20braccioin%20qudrupedia.gif" alt="Croci inverse un braccio in quadrupedia">
-    <img src="CrociInvAiCavi.gif" alt="Croci inverse ai cavi alti">
-    <img src="FacePullCordaGB.gif" alt="Face Pull con corda">
-    <img src="FacePullCorda.gif" alt="Face Pull con corda">
-    <img src="deltTrasv.gif" alt="Deltoide Trasverso">
-    <img src="DeltPostDecubito.gif" alt="Alzate posteriori in decubito laterale">
-    <img src="CrociInvUnBraccioCavoAlto.gif" alt="Croci inverse un braccio cavo alto">
-    <img src="RematoreBTDeltPostManubri.gif" alt="Rematore busto flesso manubri (gomiti larghi)">
-    <img src="RematoreCavoAltoDeltPostSpallaBassa.gif" alt="Rematore cavo alto gomito largo">
-    <img src="EstOrizCaviPartenzaPetto.gif" alt="Estensioni orizzontali cavi">
-  <img src="C:\Repos\Esercizi\DeltoidiPosteriori\UpperBackUnBraccio.gif" alt=""><img src="C:\Repos\Esercizi\DeltoidiPosteriori\CrociInvPanca30.gif" alt=""></div>
+  <div class="topbar">
+    <span class="sector-title">Deltoidi posteriori</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">59 / 59</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
+  </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/DeltoidiPosteriori/">
+    <div class="tile" data-src="Croci inverse un braccioin qudrupedia.gif" data-label="Croci inverse un braccio in quadrupedia" data-search="croci inverse un braccio in quadrupedia croci inverse un braccioin qudrupedia.gif" title="Croci inverse un braccio in quadrupedia (Croci inverse un braccioin qudrupedia.gif)"><img src="Croci inverse un braccioin qudrupedia.gif" alt="Croci inverse un braccio in quadrupedia" loading="lazy"><div class="cap">Croci inverse un braccio in quadrupedia</div></div>
+    <div class="tile" data-src="CrociInvAiCavi.gif" data-label="Croci inverse ai cavi alti" data-search="croci inverse ai cavi alti crociinvaicavi.gif" title="Croci inverse ai cavi alti (CrociInvAiCavi.gif)"><img src="CrociInvAiCavi.gif" alt="Croci inverse ai cavi alti" loading="lazy"><div class="cap">Croci inverse ai cavi alti</div></div>
+    <div class="tile" data-src="CrociInvPanca30.gif" data-label="Croci Inv Panca30" data-search="croci inv panca30 crociinvpanca30.gif" title="Croci Inv Panca30 (CrociInvPanca30.gif)"><img src="CrociInvPanca30.gif" alt="Croci Inv Panca30" loading="lazy"><div class="cap">Croci Inv Panca30</div></div>
+    <div class="tile" data-src="CrociInvUnBraccioCavoAlto.gif" data-label="Croci inverse un braccio cavo alto" data-search="croci inverse un braccio cavo alto crociinvunbracciocavoalto.gif" title="Croci inverse un braccio cavo alto (CrociInvUnBraccioCavoAlto.gif)"><img src="CrociInvUnBraccioCavoAlto.gif" alt="Croci inverse un braccio cavo alto" loading="lazy"><div class="cap">Croci inverse un braccio cavo alto</div></div>
+    <div class="tile" data-src="DeltPostDecubito.gif" data-label="Alzate posteriori in decubito laterale" data-search="alzate posteriori in decubito laterale deltpostdecubito.gif" title="Alzate posteriori in decubito laterale (DeltPostDecubito.gif)"><img src="DeltPostDecubito.gif" alt="Alzate posteriori in decubito laterale" loading="lazy"><div class="cap">Alzate posteriori in decubito laterale</div></div>
+    <div class="tile" data-src="deltTrasv.gif" data-label="Deltoide Trasverso" data-search="deltoide trasverso delttrasv.gif" title="Deltoide Trasverso (deltTrasv.gif)"><img src="deltTrasv.gif" alt="Deltoide Trasverso" loading="lazy"><div class="cap">Deltoide Trasverso</div></div>
+    <div class="tile" data-src="EstOrizCaviPartenzaPetto.gif" data-label="Estensioni orizzontali cavi" data-search="estensioni orizzontali cavi estorizcavipartenzapetto.gif" title="Estensioni orizzontali cavi (EstOrizCaviPartenzaPetto.gif)"><img src="EstOrizCaviPartenzaPetto.gif" alt="Estensioni orizzontali cavi" loading="lazy"><div class="cap">Estensioni orizzontali cavi</div></div>
+    <div class="tile" data-src="FacePullConCorda.gif" data-label="Face pull con corda" data-search="face pull con corda facepullconcorda.gif" title="Face pull con corda (FacePullConCorda.gif)"><img src="FacePullConCorda.gif" alt="Face pull con corda" loading="lazy"><div class="cap">Face pull con corda</div></div>
+    <div class="tile" data-src="FacePullCorda.gif" data-label="Face Pull con corda" data-search="face pull con corda facepullcorda.gif" title="Face Pull con corda (FacePullCorda.gif)"><img src="FacePullCorda.gif" alt="Face Pull con corda" loading="lazy"><div class="cap">Face Pull con corda</div></div>
+    <div class="tile" data-src="FacePullCordaGB.gif" data-label="Face Pull con corda" data-search="face pull con corda facepullcordagb.gif" title="Face Pull con corda (FacePullCordaGB.gif)"><img src="FacePullCordaGB.gif" alt="Face Pull con corda" loading="lazy"><div class="cap">Face Pull con corda</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Alzate posteriori sdraiato su panca (manubri)" data-search="alzate posteriori sdraiato su panca (manubri) image001.gif" title="Alzate posteriori sdraiato su panca (manubri) (image001.gif)"><img src="image001.gif" alt="Alzate posteriori sdraiato su panca (manubri)" loading="lazy"><div class="cap">Alzate posteriori sdraiato su panca (manubri)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Rematore posteriore sdraiato su panca (manubri)" data-search="rematore posteriore sdraiato su panca (manubri) image002.gif" title="Rematore posteriore sdraiato su panca (manubri) (image002.gif)"><img src="image002.gif" alt="Rematore posteriore sdraiato su panca (manubri)" loading="lazy"><div class="cap">Rematore posteriore sdraiato su panca (manubri)</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Rematore posteriore sdraiato (variante)" data-search="rematore posteriore sdraiato (variante) image003.gif" title="Rematore posteriore sdraiato (variante) (image003.gif)"><img src="image003.gif" alt="Rematore posteriore sdraiato (variante)" loading="lazy"><div class="cap">Rematore posteriore sdraiato (variante)</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Croci inverse sdraiato su fianco (manubrio)" data-search="croci inverse sdraiato su fianco (manubrio) image004.gif" title="Croci inverse sdraiato su fianco (manubrio) (image004.gif)"><img src="image004.gif" alt="Croci inverse sdraiato su fianco (manubrio)" loading="lazy"><div class="cap">Croci inverse sdraiato su fianco (manubrio)</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Croci inverse sdraiato su fianco 2" data-search="croci inverse sdraiato su fianco 2 image005.gif" title="Croci inverse sdraiato su fianco 2 (image005.gif)"><img src="image005.gif" alt="Croci inverse sdraiato su fianco 2" loading="lazy"><div class="cap">Croci inverse sdraiato su fianco 2</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Croci inverse un braccio su fianco" data-search="croci inverse un braccio su fianco image006.gif" title="Croci inverse un braccio su fianco (image006.gif)"><img src="image006.gif" alt="Croci inverse un braccio su fianco" loading="lazy"><div class="cap">Croci inverse un braccio su fianco</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Rematore posteriore manubri (in piedi)" data-search="rematore posteriore manubri (in piedi) image007.gif" title="Rematore posteriore manubri (in piedi) (image007.gif)"><img src="image007.gif" alt="Rematore posteriore manubri (in piedi)" loading="lazy"><div class="cap">Rematore posteriore manubri (in piedi)</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Alzate laterali a 90° (in piedi)" data-search="alzate laterali a 90° (in piedi) image008.gif" title="Alzate laterali a 90° (in piedi) (image008.gif)"><img src="image008.gif" alt="Alzate laterali a 90° (in piedi)" loading="lazy"><div class="cap">Alzate laterali a 90° (in piedi)</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Alzate laterali a 90° seduto" data-search="alzate laterali a 90° seduto image009.gif" title="Alzate laterali a 90° seduto (image009.gif)"><img src="image009.gif" alt="Alzate laterali a 90° seduto" loading="lazy"><div class="cap">Alzate laterali a 90° seduto</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Rematore posteriore su panca inclinata (Macchina)" data-search="rematore posteriore su panca inclinata (macchina) image010.gif" title="Rematore posteriore su panca inclinata (Macchina) (image010.gif)"><img src="image010.gif" alt="Rematore posteriore su panca inclinata (Macchina)" loading="lazy"><div class="cap">Rematore posteriore su panca inclinata (Macchina)</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Alzate posteriori sdraiato (Macchina Hammer)" data-search="alzate posteriori sdraiato (macchina hammer) image011.gif" title="Alzate posteriori sdraiato (Macchina Hammer) (image011.gif)"><img src="image011.gif" alt="Alzate posteriori sdraiato (Macchina Hammer)" loading="lazy"><div class="cap">Alzate posteriori sdraiato (Macchina Hammer)</div></div>
+    <div class="tile" data-src="image012.gif" data-label="Croci inverse sdraiato (Macchina)" data-search="croci inverse sdraiato (macchina) image012.gif" title="Croci inverse sdraiato (Macchina) (image012.gif)"><img src="image012.gif" alt="Croci inverse sdraiato (Macchina)" loading="lazy"><div class="cap">Croci inverse sdraiato (Macchina)</div></div>
+    <div class="tile" data-src="image013.gif" data-label="Croci inverse macchina presa prona" data-search="croci inverse macchina presa prona image013.gif" title="Croci inverse macchina presa prona (image013.gif)"><img src="image013.gif" alt="Croci inverse macchina presa prona" loading="lazy"><div class="cap">Croci inverse macchina presa prona</div></div>
+    <div class="tile" data-src="image014.gif" data-label="Rematore posteriore (Macchina Hammer)" data-search="rematore posteriore (macchina hammer) image014.gif" title="Rematore posteriore (Macchina Hammer) (image014.gif)"><img src="image014.gif" alt="Rematore posteriore (Macchina Hammer)" loading="lazy"><div class="cap">Rematore posteriore (Macchina Hammer)</div></div>
+    <div class="tile" data-src="image015.gif" data-label="Croci inverse su macchina per laterali" data-search="croci inverse su macchina per laterali image015.gif" title="Croci inverse su macchina per laterali (image015.gif)"><img src="image015.gif" alt="Croci inverse su macchina per laterali" loading="lazy"><div class="cap">Croci inverse su macchina per laterali</div></div>
+    <div class="tile" data-src="image016.gif" data-label="Alzate posteriori (Macchina Hammer)" data-search="alzate posteriori (macchina hammer) image016.gif" title="Alzate posteriori (Macchina Hammer) (image016.gif)"><img src="image016.gif" alt="Alzate posteriori (Macchina Hammer)" loading="lazy"><div class="cap">Alzate posteriori (Macchina Hammer)</div></div>
+    <div class="tile" data-src="image017.gif" data-label="Croci inverse seduto (Macchina)" data-search="croci inverse seduto (macchina) image017.gif" title="Croci inverse seduto (Macchina) (image017.gif)"><img src="image017.gif" alt="Croci inverse seduto (Macchina)" loading="lazy"><div class="cap">Croci inverse seduto (Macchina)</div></div>
+    <div class="tile" data-src="image018.gif" data-label="Croci inverse seduto presa parallela" data-search="croci inverse seduto presa parallela image018.gif" title="Croci inverse seduto presa parallela (image018.gif)"><img src="image018.gif" alt="Croci inverse seduto presa parallela" loading="lazy"><div class="cap">Croci inverse seduto presa parallela</div></div>
+    <div class="tile" data-src="image019.gif" data-label="Croci inverse alla Pectoral Machine (Peck Deck)" data-search="croci inverse alla pectoral machine (peck deck) image019.gif" title="Croci inverse alla Pectoral Machine (Peck Deck) (image019.gif)"><img src="image019.gif" alt="Croci inverse alla Pectoral Machine (Peck Deck)" loading="lazy"><div class="cap">Croci inverse alla Pectoral Machine (Peck Deck)</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Rematore posteriore seduto (Macchina)" data-search="rematore posteriore seduto (macchina) image020.gif" title="Rematore posteriore seduto (Macchina) (image020.gif)"><img src="image020.gif" alt="Rematore posteriore seduto (Macchina)" loading="lazy"><div class="cap">Rematore posteriore seduto (Macchina)</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Alzate posteriori seduto (Macchina)" data-search="alzate posteriori seduto (macchina) image021.gif" title="Alzate posteriori seduto (Macchina) (image021.gif)"><img src="image021.gif" alt="Alzate posteriori seduto (Macchina)" loading="lazy"><div class="cap">Alzate posteriori seduto (Macchina)</div></div>
+    <div class="tile" data-src="image022.gif" data-label="Croci inverse seduto presa parallela (Macchina)" data-search="croci inverse seduto presa parallela (macchina) image022.gif" title="Croci inverse seduto presa parallela (Macchina) (image022.gif)"><img src="image022.gif" alt="Croci inverse seduto presa parallela (Macchina)" loading="lazy"><div class="cap">Croci inverse seduto presa parallela (Macchina)</div></div>
+    <div class="tile" data-src="image023.gif" data-label="Rematore T-Bar gomiti larghi (Posteriori)" data-search="rematore t-bar gomiti larghi (posteriori) image023.gif" title="Rematore T-Bar gomiti larghi (Posteriori) (image023.gif)"><img src="image023.gif" alt="Rematore T-Bar gomiti larghi (Posteriori)" loading="lazy"><div class="cap">Rematore T-Bar gomiti larghi (Posteriori)</div></div>
+    <div class="tile" data-src="image024.gif" data-label="Rematore posteriore al Multipower" data-search="rematore posteriore al multipower image024.gif" title="Rematore posteriore al Multipower (image024.gif)"><img src="image024.gif" alt="Rematore posteriore al Multipower" loading="lazy"><div class="cap">Rematore posteriore al Multipower</div></div>
+    <div class="tile" data-src="image025.gif" data-label="Rematore posteriore sdraiato con bilanciere" data-search="rematore posteriore sdraiato con bilanciere image025.gif" title="Rematore posteriore sdraiato con bilanciere (image025.gif)"><img src="image025.gif" alt="Rematore posteriore sdraiato con bilanciere" loading="lazy"><div class="cap">Rematore posteriore sdraiato con bilanciere</div></div>
+    <div class="tile" data-src="image026.gif" data-label="Alzate posteriori con bilanciere" data-search="alzate posteriori con bilanciere image026.gif" title="Alzate posteriori con bilanciere (image026.gif)"><img src="image026.gif" alt="Alzate posteriori con bilanciere" loading="lazy"><div class="cap">Alzate posteriori con bilanciere</div></div>
+    <div class="tile" data-src="image027.gif" data-label="Rematore posteriore con bilanciere (Gomiti larghi)" data-search="rematore posteriore con bilanciere (gomiti larghi) image027.gif" title="Rematore posteriore con bilanciere (Gomiti larghi) (image027.gif)"><img src="image027.gif" alt="Rematore posteriore con bilanciere (Gomiti larghi)" loading="lazy"><div class="cap">Rematore posteriore con bilanciere (Gomiti larghi)</div></div>
+    <div class="tile" data-src="image028.gif" data-label="Trazioni inverse orizzontali (fianchi)" data-search="trazioni inverse orizzontali (fianchi) image028.gif" title="Trazioni inverse orizzontali (fianchi) (image028.gif)"><img src="image028.gif" alt="Trazioni inverse orizzontali (fianchi)" loading="lazy"><div class="cap">Trazioni inverse orizzontali (fianchi)</div></div>
+    <div class="tile" data-src="image029.gif" data-label="Trazioni inverse orizzontali (spalle)" data-search="trazioni inverse orizzontali (spalle) image029.gif" title="Trazioni inverse orizzontali (spalle) (image029.gif)"><img src="image029.gif" alt="Trazioni inverse orizzontali (spalle)" loading="lazy"><div class="cap">Trazioni inverse orizzontali (spalle)</div></div>
+    <div class="tile" data-src="image030.gif" data-label="Trazioni inverse orizzontali alte" data-search="trazioni inverse orizzontali alte image030.gif" title="Trazioni inverse orizzontali alte (image030.gif)"><img src="image030.gif" alt="Trazioni inverse orizzontali alte" loading="lazy"><div class="cap">Trazioni inverse orizzontali alte</div></div>
+    <div class="tile" data-src="image031.gif" data-label="Alzate a 90° ai cavi (busto flesso)" data-search="alzate a 90° ai cavi (busto flesso) image031.gif" title="Alzate a 90° ai cavi (busto flesso) (image031.gif)"><img src="image031.gif" alt="Alzate a 90° ai cavi (busto flesso)" loading="lazy"><div class="cap">Alzate a 90° ai cavi (busto flesso)</div></div>
+    <div class="tile" data-src="image032.gif" data-label="Croci inverse incrociate un braccio ai cavi" data-search="croci inverse incrociate un braccio ai cavi image032.gif" title="Croci inverse incrociate un braccio ai cavi (image032.gif)"><img src="image032.gif" alt="Croci inverse incrociate un braccio ai cavi" loading="lazy"><div class="cap">Croci inverse incrociate un braccio ai cavi</div></div>
+    <div class="tile" data-src="image033.gif" data-label="Rematore posteriore un braccio ai cavi" data-search="rematore posteriore un braccio ai cavi image033.gif" title="Rematore posteriore un braccio ai cavi (image033.gif)"><img src="image033.gif" alt="Rematore posteriore un braccio ai cavi" loading="lazy"><div class="cap">Rematore posteriore un braccio ai cavi</div></div>
+    <div class="tile" data-src="image034.gif" data-label="Tirate posteriori ai cavi (Face Pull variante)" data-search="tirate posteriori ai cavi (face pull variante) image034.gif" title="Tirate posteriori ai cavi (Face Pull variante) (image034.gif)"><img src="image034.gif" alt="Tirate posteriori ai cavi (Face Pull variante)" loading="lazy"><div class="cap">Tirate posteriori ai cavi (Face Pull variante)</div></div>
+    <div class="tile" data-src="image035.gif" data-label="Rematore posteriore ai cavi" data-search="rematore posteriore ai cavi image035.gif" title="Rematore posteriore ai cavi (image035.gif)"><img src="image035.gif" alt="Rematore posteriore ai cavi" loading="lazy"><div class="cap">Rematore posteriore ai cavi</div></div>
+    <div class="tile" data-src="image036.gif" data-label="Rematore posteriore ai cavi con maniglie" data-search="rematore posteriore ai cavi con maniglie image036.gif" title="Rematore posteriore ai cavi con maniglie (image036.gif)"><img src="image036.gif" alt="Rematore posteriore ai cavi con maniglie" loading="lazy"><div class="cap">Rematore posteriore ai cavi con maniglie</div></div>
+    <div class="tile" data-src="image037.gif" data-label="Alzate posteriori ai cavi" data-search="alzate posteriori ai cavi image037.gif" title="Alzate posteriori ai cavi (image037.gif)"><img src="image037.gif" alt="Alzate posteriori ai cavi" loading="lazy"><div class="cap">Alzate posteriori ai cavi</div></div>
+    <div class="tile" data-src="image038.gif" data-label="Tirate posteriori seduto ai cavi" data-search="tirate posteriori seduto ai cavi image038.gif" title="Tirate posteriori seduto ai cavi (image038.gif)"><img src="image038.gif" alt="Tirate posteriori seduto ai cavi" loading="lazy"><div class="cap">Tirate posteriori seduto ai cavi</div></div>
+    <div class="tile" data-src="image039.gif" data-label="Rematore posteriore seduto ai cavi" data-search="rematore posteriore seduto ai cavi image039.gif" title="Rematore posteriore seduto ai cavi (image039.gif)"><img src="image039.gif" alt="Rematore posteriore seduto ai cavi" loading="lazy"><div class="cap">Rematore posteriore seduto ai cavi</div></div>
+    <div class="tile" data-src="image040.gif" data-label="Alzate posteriori seduto ai cavi" data-search="alzate posteriori seduto ai cavi image040.gif" title="Alzate posteriori seduto ai cavi (image040.gif)"><img src="image040.gif" alt="Alzate posteriori seduto ai cavi" loading="lazy"><div class="cap">Alzate posteriori seduto ai cavi</div></div>
+    <div class="tile" data-src="image041.gif" data-label="Croci inverse in piedi ai cavi incrociati" data-search="croci inverse in piedi ai cavi incrociati image041.gif" title="Croci inverse in piedi ai cavi incrociati (image041.gif)"><img src="image041.gif" alt="Croci inverse in piedi ai cavi incrociati" loading="lazy"><div class="cap">Croci inverse in piedi ai cavi incrociati</div></div>
+    <div class="tile" data-src="image042.gif" data-label="Croci inverse in piedi ai cavi" data-search="croci inverse in piedi ai cavi image042.gif" title="Croci inverse in piedi ai cavi (image042.gif)"><img src="image042.gif" alt="Croci inverse in piedi ai cavi" loading="lazy"><div class="cap">Croci inverse in piedi ai cavi</div></div>
+    <div class="tile" data-src="image043.gif" data-label="Rematore posteriore in piedi ai cavi" data-search="rematore posteriore in piedi ai cavi image043.gif" title="Rematore posteriore in piedi ai cavi (image043.gif)"><img src="image043.gif" alt="Rematore posteriore in piedi ai cavi" loading="lazy"><div class="cap">Rematore posteriore in piedi ai cavi</div></div>
+    <div class="tile" data-src="image044.gif" data-label="Tirate posteriori supine ai cavi" data-search="tirate posteriori supine ai cavi image044.gif" title="Tirate posteriori supine ai cavi (image044.gif)"><img src="image044.gif" alt="Tirate posteriori supine ai cavi" loading="lazy"><div class="cap">Tirate posteriori supine ai cavi</div></div>
+    <div class="tile" data-src="image045.gif" data-label="image045" data-search="image045 image045.gif" title="image045 (image045.gif)"><img src="image045.gif" alt="image045" loading="lazy"><div class="cap">image045</div></div>
+    <div class="tile" data-src="RematoreBTDeltPostManubri.gif" data-label="Rematore busto flesso manubri (gomiti larghi)" data-search="rematore busto flesso manubri (gomiti larghi) rematorebtdeltpostmanubri.gif" title="Rematore busto flesso manubri (gomiti larghi) (RematoreBTDeltPostManubri.gif)"><img src="RematoreBTDeltPostManubri.gif" alt="Rematore busto flesso manubri (gomiti larghi)" loading="lazy"><div class="cap">Rematore busto flesso manubri (gomiti larghi)</div></div>
+    <div class="tile" data-src="RematoreCavoAltoDeltPostSpallaBassa.gif" data-label="Rematore cavo alto gomito largo" data-search="rematore cavo alto gomito largo rematorecavoaltodeltpostspallabassa.gif" title="Rematore cavo alto gomito largo (RematoreCavoAltoDeltPostSpallaBassa.gif)"><img src="RematoreCavoAltoDeltPostSpallaBassa.gif" alt="Rematore cavo alto gomito largo" loading="lazy"><div class="cap">Rematore cavo alto gomito largo</div></div>
+    <div class="tile" data-src="TirateLatCavoAlto.gif" data-label="Tirate laterali cavo alto (Face Pull monolaterale)" data-search="tirate laterali cavo alto (face pull monolaterale) tiratelatcavoalto.gif" title="Tirate laterali cavo alto (Face Pull monolaterale) (TirateLatCavoAlto.gif)"><img src="TirateLatCavoAlto.gif" alt="Tirate laterali cavo alto (Face Pull monolaterale)" loading="lazy"><div class="cap">Tirate laterali cavo alto (Face Pull monolaterale)</div></div>
+    <div class="tile" data-src="UpperBackUnBraccio.gif" data-label="Upper Back Un Braccio" data-search="upper back un braccio upperbackunbraccio.gif" title="Upper Back Un Braccio (UpperBackUnBraccio.gif)"><img src="UpperBackUnBraccio.gif" alt="Upper Back Un Braccio" loading="lazy"><div class="cap">Upper Back Un Braccio</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
-
