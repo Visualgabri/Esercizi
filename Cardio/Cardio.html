@@ -4,49 +4,184 @@
   <meta charset="UTF-8">
   <title>RepCardio</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="Burpee.gif">
-    <img src="image002.gif" alt="BurpeeAdvanced.gif">
-    <img src="image003.gif" alt="ClimbMill.gif">
-    <img src="image004.gif" alt="CrossTrainEliptical.gif">
-    <img src="image005.gif" alt="CycleCrossTrainer.gif">
-    <img src="image006.gif" alt="ElipticalGlider.gif">
-    <img src="image007.gif" alt="ElipticalTrainer.gif">
-    <img src="image008.gif" alt="GauntletStairClimber.gif">
-    <img src="image009.gif" alt="JumpingJack.gif">
-    <img src="image010.gif" alt="Kayak.gif">
-    <img src="image011.gif" alt="KayakPushPull.gif">
-    <img src="image012.gif" alt="LadderMill.gif">
-    <img src="image013.gif" alt="MiniTramp.gif">
-    <img src="image014.gif" alt="MountainClimber.gif">
-    <img src="image015.gif" alt="RecumbantCrosstrainer.gif">
-    <img src="image016.gif" alt="RecumbantCycle.gif">
-    <img src="image017.gif" alt="RecumbantCycleCrossTrainer.gif">
-    <img src="image018.gif" alt="RecumbantStepperDeep.gif">
-    <img src="image019.gif" alt="RecumbantUprightCycle.gif">
-    <img src="image020.gif" alt="Rider.gif">
-    <img src="image021.gif" alt="Row.gif">
-    <img src="image022.gif" alt="RowingMachineCanoeStroke.gif">
-    <img src="image023.gif" alt="SkiCords.gif">
-    <img src="image024.gif" alt="SkiErgometer.gif">
-    <img src="image025.gif" alt="SkiRails.gif">
-    <img src="image026.gif" alt="StairClimber.gif">
-    <img src="image027.gif" alt="TreadmillRun.gif">
-    <img src="image028.gif" alt="TreadmillWalk.gif">
-    <img src="image029.gif" alt="UprightCycle.gif">
-    <img src="image030.gif" alt="VersaClimber.gif">
-    <img src="image031.gif" alt="Wave.gif">
-    <img src="image032.gif" alt="ArmErgometer.gif">
-    <img src="image033.gif" alt="image033.gif">
-    <img src="image034.gif" alt="image034.gif">
-    <img src="2021-04-23%2009-45-38.gif" alt="2021-04-23%2009-45-38.gif">
-    <img src="MountainClimberPushUp.gif" alt="MountainClimberPushUp.gif">
+  <div class="topbar">
+    <span class="sector-title">RepCardio</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">43 / 43</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
   </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Cardio/">
+    <div class="tile" data-src="2021-04-23 09-45-38.gif" data-label="2021-04-23%2009-45-38.gif" data-search="2021-04-23%2009-45-38.gif 2021-04-23 09-45-38.gif" title="2021-04-23%2009-45-38.gif (2021-04-23 09-45-38.gif)"><img src="2021-04-23 09-45-38.gif" alt="2021-04-23%2009-45-38.gif" loading="lazy"><div class="cap">2021-04-23%2009-45-38.gif</div></div>
+    <div class="tile" data-src="FROG_JUMP_UOMO_PARCO.gif" data-label="FROG JUMP UOMO PARCO" data-search="frog jump uomo parco frog_jump_uomo_parco.gif" title="FROG JUMP UOMO PARCO (FROG_JUMP_UOMO_PARCO.gif)"><img src="FROG_JUMP_UOMO_PARCO.gif" alt="FROG JUMP UOMO PARCO" loading="lazy"><div class="cap">FROG JUMP UOMO PARCO</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Burpee.gif" data-search="burpee.gif image001.gif" title="Burpee.gif (image001.gif)"><img src="image001.gif" alt="Burpee.gif" loading="lazy"><div class="cap">Burpee.gif</div></div>
+    <div class="tile" data-src="image002.gif" data-label="BurpeeAdvanced.gif" data-search="burpeeadvanced.gif image002.gif" title="BurpeeAdvanced.gif (image002.gif)"><img src="image002.gif" alt="BurpeeAdvanced.gif" loading="lazy"><div class="cap">BurpeeAdvanced.gif</div></div>
+    <div class="tile" data-src="image003.gif" data-label="ClimbMill.gif" data-search="climbmill.gif image003.gif" title="ClimbMill.gif (image003.gif)"><img src="image003.gif" alt="ClimbMill.gif" loading="lazy"><div class="cap">ClimbMill.gif</div></div>
+    <div class="tile" data-src="image004.gif" data-label="CrossTrainEliptical.gif" data-search="crosstraineliptical.gif image004.gif" title="CrossTrainEliptical.gif (image004.gif)"><img src="image004.gif" alt="CrossTrainEliptical.gif" loading="lazy"><div class="cap">CrossTrainEliptical.gif</div></div>
+    <div class="tile" data-src="image005.gif" data-label="CycleCrossTrainer.gif" data-search="cyclecrosstrainer.gif image005.gif" title="CycleCrossTrainer.gif (image005.gif)"><img src="image005.gif" alt="CycleCrossTrainer.gif" loading="lazy"><div class="cap">CycleCrossTrainer.gif</div></div>
+    <div class="tile" data-src="image006.gif" data-label="ElipticalGlider.gif" data-search="elipticalglider.gif image006.gif" title="ElipticalGlider.gif (image006.gif)"><img src="image006.gif" alt="ElipticalGlider.gif" loading="lazy"><div class="cap">ElipticalGlider.gif</div></div>
+    <div class="tile" data-src="image007.gif" data-label="ElipticalTrainer.gif" data-search="elipticaltrainer.gif image007.gif" title="ElipticalTrainer.gif (image007.gif)"><img src="image007.gif" alt="ElipticalTrainer.gif" loading="lazy"><div class="cap">ElipticalTrainer.gif</div></div>
+    <div class="tile" data-src="image008.gif" data-label="GauntletStairClimber.gif" data-search="gauntletstairclimber.gif image008.gif" title="GauntletStairClimber.gif (image008.gif)"><img src="image008.gif" alt="GauntletStairClimber.gif" loading="lazy"><div class="cap">GauntletStairClimber.gif</div></div>
+    <div class="tile" data-src="image009.gif" data-label="JumpingJack.gif" data-search="jumpingjack.gif image009.gif" title="JumpingJack.gif (image009.gif)"><img src="image009.gif" alt="JumpingJack.gif" loading="lazy"><div class="cap">JumpingJack.gif</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Kayak.gif" data-search="kayak.gif image010.gif" title="Kayak.gif (image010.gif)"><img src="image010.gif" alt="Kayak.gif" loading="lazy"><div class="cap">Kayak.gif</div></div>
+    <div class="tile" data-src="image011.gif" data-label="KayakPushPull.gif" data-search="kayakpushpull.gif image011.gif" title="KayakPushPull.gif (image011.gif)"><img src="image011.gif" alt="KayakPushPull.gif" loading="lazy"><div class="cap">KayakPushPull.gif</div></div>
+    <div class="tile" data-src="image012.gif" data-label="LadderMill.gif" data-search="laddermill.gif image012.gif" title="LadderMill.gif (image012.gif)"><img src="image012.gif" alt="LadderMill.gif" loading="lazy"><div class="cap">LadderMill.gif</div></div>
+    <div class="tile" data-src="image013.gif" data-label="MiniTramp.gif" data-search="minitramp.gif image013.gif" title="MiniTramp.gif (image013.gif)"><img src="image013.gif" alt="MiniTramp.gif" loading="lazy"><div class="cap">MiniTramp.gif</div></div>
+    <div class="tile" data-src="image014.gif" data-label="MountainClimber.gif" data-search="mountainclimber.gif image014.gif" title="MountainClimber.gif (image014.gif)"><img src="image014.gif" alt="MountainClimber.gif" loading="lazy"><div class="cap">MountainClimber.gif</div></div>
+    <div class="tile" data-src="image015.gif" data-label="RecumbantCrosstrainer.gif" data-search="recumbantcrosstrainer.gif image015.gif" title="RecumbantCrosstrainer.gif (image015.gif)"><img src="image015.gif" alt="RecumbantCrosstrainer.gif" loading="lazy"><div class="cap">RecumbantCrosstrainer.gif</div></div>
+    <div class="tile" data-src="image016.gif" data-label="RecumbantCycle.gif" data-search="recumbantcycle.gif image016.gif" title="RecumbantCycle.gif (image016.gif)"><img src="image016.gif" alt="RecumbantCycle.gif" loading="lazy"><div class="cap">RecumbantCycle.gif</div></div>
+    <div class="tile" data-src="image017.gif" data-label="RecumbantCycleCrossTrainer.gif" data-search="recumbantcyclecrosstrainer.gif image017.gif" title="RecumbantCycleCrossTrainer.gif (image017.gif)"><img src="image017.gif" alt="RecumbantCycleCrossTrainer.gif" loading="lazy"><div class="cap">RecumbantCycleCrossTrainer.gif</div></div>
+    <div class="tile" data-src="image018.gif" data-label="RecumbantStepperDeep.gif" data-search="recumbantstepperdeep.gif image018.gif" title="RecumbantStepperDeep.gif (image018.gif)"><img src="image018.gif" alt="RecumbantStepperDeep.gif" loading="lazy"><div class="cap">RecumbantStepperDeep.gif</div></div>
+    <div class="tile" data-src="image019.gif" data-label="RecumbantUprightCycle.gif" data-search="recumbantuprightcycle.gif image019.gif" title="RecumbantUprightCycle.gif (image019.gif)"><img src="image019.gif" alt="RecumbantUprightCycle.gif" loading="lazy"><div class="cap">RecumbantUprightCycle.gif</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Rider.gif" data-search="rider.gif image020.gif" title="Rider.gif (image020.gif)"><img src="image020.gif" alt="Rider.gif" loading="lazy"><div class="cap">Rider.gif</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Row.gif" data-search="row.gif image021.gif" title="Row.gif (image021.gif)"><img src="image021.gif" alt="Row.gif" loading="lazy"><div class="cap">Row.gif</div></div>
+    <div class="tile" data-src="image022.gif" data-label="RowingMachineCanoeStroke.gif" data-search="rowingmachinecanoestroke.gif image022.gif" title="RowingMachineCanoeStroke.gif (image022.gif)"><img src="image022.gif" alt="RowingMachineCanoeStroke.gif" loading="lazy"><div class="cap">RowingMachineCanoeStroke.gif</div></div>
+    <div class="tile" data-src="image023.gif" data-label="SkiCords.gif" data-search="skicords.gif image023.gif" title="SkiCords.gif (image023.gif)"><img src="image023.gif" alt="SkiCords.gif" loading="lazy"><div class="cap">SkiCords.gif</div></div>
+    <div class="tile" data-src="image024.gif" data-label="SkiErgometer.gif" data-search="skiergometer.gif image024.gif" title="SkiErgometer.gif (image024.gif)"><img src="image024.gif" alt="SkiErgometer.gif" loading="lazy"><div class="cap">SkiErgometer.gif</div></div>
+    <div class="tile" data-src="image025.gif" data-label="SkiRails.gif" data-search="skirails.gif image025.gif" title="SkiRails.gif (image025.gif)"><img src="image025.gif" alt="SkiRails.gif" loading="lazy"><div class="cap">SkiRails.gif</div></div>
+    <div class="tile" data-src="image026.gif" data-label="StairClimber.gif" data-search="stairclimber.gif image026.gif" title="StairClimber.gif (image026.gif)"><img src="image026.gif" alt="StairClimber.gif" loading="lazy"><div class="cap">StairClimber.gif</div></div>
+    <div class="tile" data-src="image027.gif" data-label="TreadmillRun.gif" data-search="treadmillrun.gif image027.gif" title="TreadmillRun.gif (image027.gif)"><img src="image027.gif" alt="TreadmillRun.gif" loading="lazy"><div class="cap">TreadmillRun.gif</div></div>
+    <div class="tile" data-src="image028.gif" data-label="TreadmillWalk.gif" data-search="treadmillwalk.gif image028.gif" title="TreadmillWalk.gif (image028.gif)"><img src="image028.gif" alt="TreadmillWalk.gif" loading="lazy"><div class="cap">TreadmillWalk.gif</div></div>
+    <div class="tile" data-src="image029.gif" data-label="UprightCycle.gif" data-search="uprightcycle.gif image029.gif" title="UprightCycle.gif (image029.gif)"><img src="image029.gif" alt="UprightCycle.gif" loading="lazy"><div class="cap">UprightCycle.gif</div></div>
+    <div class="tile" data-src="image030.gif" data-label="VersaClimber.gif" data-search="versaclimber.gif image030.gif" title="VersaClimber.gif (image030.gif)"><img src="image030.gif" alt="VersaClimber.gif" loading="lazy"><div class="cap">VersaClimber.gif</div></div>
+    <div class="tile" data-src="image031.gif" data-label="Wave.gif" data-search="wave.gif image031.gif" title="Wave.gif (image031.gif)"><img src="image031.gif" alt="Wave.gif" loading="lazy"><div class="cap">Wave.gif</div></div>
+    <div class="tile" data-src="image032.gif" data-label="ArmErgometer.gif" data-search="armergometer.gif image032.gif" title="ArmErgometer.gif (image032.gif)"><img src="image032.gif" alt="ArmErgometer.gif" loading="lazy"><div class="cap">ArmErgometer.gif</div></div>
+    <div class="tile" data-src="image033.gif" data-label="image033.gif" data-search="image033.gif image033.gif" title="image033.gif"><img src="image033.gif" alt="image033.gif" loading="lazy"><div class="cap">image033.gif</div></div>
+    <div class="tile" data-src="image034.gif" data-label="image034.gif" data-search="image034.gif image034.gif" title="image034.gif"><img src="image034.gif" alt="image034.gif" loading="lazy"><div class="cap">image034.gif</div></div>
+    <div class="tile" data-src="JUMP_AFFONDI_UOMO_PARCO.gif" data-label="JUMP AFFONDI UOMO PARCO" data-search="jump affondi uomo parco jump_affondi_uomo_parco.gif" title="JUMP AFFONDI UOMO PARCO (JUMP_AFFONDI_UOMO_PARCO.gif)"><img src="JUMP_AFFONDI_UOMO_PARCO.gif" alt="JUMP AFFONDI UOMO PARCO" loading="lazy"><div class="cap">JUMP AFFONDI UOMO PARCO</div></div>
+    <div class="tile" data-src="JUMP_SQUAT_UOMO_PARCO.gif" data-label="JUMP SQUAT UOMO PARCO" data-search="jump squat uomo parco jump_squat_uomo_parco.gif" title="JUMP SQUAT UOMO PARCO (JUMP_SQUAT_UOMO_PARCO.gif)"><img src="JUMP_SQUAT_UOMO_PARCO.gif" alt="JUMP SQUAT UOMO PARCO" loading="lazy"><div class="cap">JUMP SQUAT UOMO PARCO</div></div>
+    <div class="tile" data-src="MOUNTAIN_CLIMBER_CROSS_UOMO_GYM.gif" data-label="MOUNTAIN CLIMBER CROSS UOMO GYM" data-search="mountain climber cross uomo gym mountain_climber_cross_uomo_gym.gif" title="MOUNTAIN CLIMBER CROSS UOMO GYM (MOUNTAIN_CLIMBER_CROSS_UOMO_GYM.gif)"><img src="MOUNTAIN_CLIMBER_CROSS_UOMO_GYM.gif" alt="MOUNTAIN CLIMBER CROSS UOMO GYM" loading="lazy"><div class="cap">MOUNTAIN CLIMBER CROSS UOMO GYM</div></div>
+    <div class="tile" data-src="MountainClimber.gif" data-label="Mountain climber" data-search="mountain climber mountainclimber.gif" title="Mountain climber (MountainClimber.gif)"><img src="MountainClimber.gif" alt="Mountain climber" loading="lazy"><div class="cap">Mountain climber</div></div>
+    <div class="tile" data-src="MountainClimberPushUp.gif" data-label="MountainClimberPushUp.gif" data-search="mountainclimberpushup.gif mountainclimberpushup.gif" title="MountainClimberPushUp.gif"><img src="MountainClimberPushUp.gif" alt="MountainClimberPushUp.gif" loading="lazy"><div class="cap">MountainClimberPushUp.gif</div></div>
+    <div class="tile" data-src="SideJumps.gif" data-label="Side Jumps" data-search="side jumps sidejumps.gif" title="Side Jumps (SideJumps.gif)"><img src="SideJumps.gif" alt="Side Jumps" loading="lazy"><div class="cap">Side Jumps</div></div>
+    <div class="tile" data-src="SKIP_ALTO_UOMO_PARCO.gif" data-label="SKIP ALTO UOMO PARCO" data-search="skip alto uomo parco skip_alto_uomo_parco.gif" title="SKIP ALTO UOMO PARCO (SKIP_ALTO_UOMO_PARCO.gif)"><img src="SKIP_ALTO_UOMO_PARCO.gif" alt="SKIP ALTO UOMO PARCO" loading="lazy"><div class="cap">SKIP ALTO UOMO PARCO</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
