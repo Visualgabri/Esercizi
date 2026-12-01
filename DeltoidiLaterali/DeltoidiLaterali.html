@@ -4,61 +4,178 @@
   <meta charset="UTF-8">
   <title>Deltoidi Laterali</title>
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: #000;
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
     }
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
     }
-    .gallery img {
-      width: 160px;
-      height: 120px;
-      object-fit: contain;
-      border: none;
-      margin: 0;
-      padding: 0;
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
+    .gallery { display: flex; flex-wrap: wrap; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
     }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="Tirate al mento alla macchina (Leverage)">
-    <img src="image002.gif" alt="Tirate al mento al Multipower">
-    <img src="image003.gif" alt="Tirate al mento con bilanciere">
-    <img src="image004.gif" alt="Alzate laterali ai cavi">
-    <img src="image005.gif" alt="Alzate laterali ai cavi (presa stretta)">
-    <img src="image006.gif" alt="Alzate laterali un braccio ai cavi">
-    <img src="image007.gif" alt="Tirate al mento un braccio ai cavi">
-    <img src="image008.gif" alt="Alzate laterali seduto ai cavi">
-    <img src="image009.gif" alt="Tirate al mento ai cavi">
-    <img src="image010.gif" alt="Tirate al mento ai cavi con maniglie">
-    <img src="image011.gif" alt="Alzate laterali su panca inclinata">
-    <img src="image012.gif" alt="Alzate laterali con manubri">
-    <img src="image013.gif" alt="Alzate laterali con manubri (Variante)">
-    <img src="image014.gif" alt="Alzate laterali sdraiato su un fianco">
-    <img src="image015.gif" alt="Alzate laterali un braccio con manubrio">
-    <img src="image016.gif" alt="Tirate al mento un braccio con manubrio">
-    <img src="image017.gif" alt="Alzate laterali (Figura a 8)">
-    <img src="image018.gif" alt="Tirate al mento con manubri">
-    <img src="image019.gif" alt="Alzate laterali a braccio esteso alla macchina">
-    <img src="image020.gif" alt="Alzate laterali alla macchina">
-    <img src="image021.gif" alt="Alzate laterali alla macchina (Variante 2)">
-    <img src="image022.gif" alt="Alzate laterali alla macchina (Hammer Strength)">
-    <img src="image023.gif" alt="Alzate laterali alla macchina (Dettaglio)">
-    <img src="AlzateLatElast.gif" alt="Alzate laterali con elastico">
-    <img src="TirateAlmentoPresaLarga.gif" alt="Tirate al mento presa larga">
-    <img src="HangClean.gif" alt="Girata al petto (Hang Clean)">
-    <img src="TirateMentoCorda.gif" alt="Tirate al mento ai cavi con corda">
-    <img src="TirateAlMentoGab.gif" alt="Tirate al mento (Esecuzione)">
-    <img src="AlzLatPend.gif" alt="Alzate laterali pendolo (Cheating)">
-    <img src="CaviIncrGinocchio.gif" alt="Alzate laterali ai cavi in ginocchio (Incrociate)">
-    <img src="AlzateLatCavoSupina.gif" alt="Alzate laterali al cavo presa supina">
-    <img src="AlzateLatUnBraccioCaviVersoDietro.gif" alt="Alzate laterali un braccio al cavo (Dietro la schiena)">
-    <img src="AlzLatCaviDietro.gif" alt="Alzate laterali ai cavi dietro la schiena">
-    <img src="AlzatLatPanca60.gif" alt="Alzate laterali su panca 60 gradi">
-  <img src="C:\Repos\Esercizi\DeltoidiLaterali\ConcLat.gif" alt=""></div>
+  <div class="topbar">
+    <span class="sector-title">Deltoidi Laterali</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">37 / 37</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
+  </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/DeltoidiLaterali/">
+    <div class="tile" data-src="AlzateLatCavoSupina.gif" data-label="Alzate laterali al cavo presa supina" data-search="alzate laterali al cavo presa supina alzatelatcavosupina.gif" title="Alzate laterali al cavo presa supina (AlzateLatCavoSupina.gif)"><img src="AlzateLatCavoSupina.gif" alt="Alzate laterali al cavo presa supina" loading="lazy"><div class="cap">Alzate laterali al cavo presa supina</div></div>
+    <div class="tile" data-src="AlzateLatElast.gif" data-label="Alzate laterali con elastico" data-search="alzate laterali con elastico alzatelatelast.gif" title="Alzate laterali con elastico (AlzateLatElast.gif)"><img src="AlzateLatElast.gif" alt="Alzate laterali con elastico" loading="lazy"><div class="cap">Alzate laterali con elastico</div></div>
+    <div class="tile" data-src="AlzateLatUnBraccioCaviVersoDietro.gif" data-label="Alzate laterali un braccio al cavo (Dietro la schiena)" data-search="alzate laterali un braccio al cavo (dietro la schiena) alzatelatunbracciocaviversodietro.gif" title="Alzate laterali un braccio al cavo (Dietro la schiena) (AlzateLatUnBraccioCaviVersoDietro.gif)"><img src="AlzateLatUnBraccioCaviVersoDietro.gif" alt="Alzate laterali un braccio al cavo (Dietro la schiena)" loading="lazy"><div class="cap">Alzate laterali un braccio al cavo (Dietro la schiena)</div></div>
+    <div class="tile" data-src="AlzatLatPanca60.gif" data-label="Alzate laterali su panca 60 gradi" data-search="alzate laterali su panca 60 gradi alzatlatpanca60.gif" title="Alzate laterali su panca 60 gradi (AlzatLatPanca60.gif)"><img src="AlzatLatPanca60.gif" alt="Alzate laterali su panca 60 gradi" loading="lazy"><div class="cap">Alzate laterali su panca 60 gradi</div></div>
+    <div class="tile" data-src="AlzLatCaviDietro.gif" data-label="Alzate laterali ai cavi dietro la schiena" data-search="alzate laterali ai cavi dietro la schiena alzlatcavidietro.gif" title="Alzate laterali ai cavi dietro la schiena (AlzLatCaviDietro.gif)"><img src="AlzLatCaviDietro.gif" alt="Alzate laterali ai cavi dietro la schiena" loading="lazy"><div class="cap">Alzate laterali ai cavi dietro la schiena</div></div>
+    <div class="tile" data-src="AlzLatPend.gif" data-label="Alzate laterali pendolo (Cheating)" data-search="alzate laterali pendolo (cheating) alzlatpend.gif" title="Alzate laterali pendolo (Cheating) (AlzLatPend.gif)"><img src="AlzLatPend.gif" alt="Alzate laterali pendolo (Cheating)" loading="lazy"><div class="cap">Alzate laterali pendolo (Cheating)</div></div>
+    <div class="tile" data-src="CaviIncrGinocchio.gif" data-label="Alzate laterali ai cavi in ginocchio (Incrociate)" data-search="alzate laterali ai cavi in ginocchio (incrociate) caviincrginocchio.gif" title="Alzate laterali ai cavi in ginocchio (Incrociate) (CaviIncrGinocchio.gif)"><img src="CaviIncrGinocchio.gif" alt="Alzate laterali ai cavi in ginocchio (Incrociate)" loading="lazy"><div class="cap">Alzate laterali ai cavi in ginocchio (Incrociate)</div></div>
+    <div class="tile" data-src="CirconduzioniBracciaConManubriInAbduzioneA90.gif" data-label="Circonduzioni braccia con manubri in abduzione a 90°" data-search="circonduzioni braccia con manubri in abduzione a 90° circonduzionibracciaconmanubriinabduzionea90.gif" title="Circonduzioni braccia con manubri in abduzione a 90° (CirconduzioniBracciaConManubriInAbduzioneA90.gif)"><img src="CirconduzioniBracciaConManubriInAbduzioneA90.gif" alt="Circonduzioni braccia con manubri in abduzione a 90°" loading="lazy"><div class="cap">Circonduzioni braccia con manubri in abduzione a 90°</div></div>
+    <div class="tile" data-src="ConcLat.gif" data-label="Conc Lat" data-search="conc lat conclat.gif" title="Conc Lat (ConcLat.gif)"><img src="ConcLat.gif" alt="Conc Lat" loading="lazy"><div class="cap">Conc Lat</div></div>
+    <div class="tile" data-src="Flr0c - Copia.gif" data-label="Flr0c Copia" data-search="flr0c copia flr0c - copia.gif" title="Flr0c Copia (Flr0c - Copia.gif)"><img src="Flr0c - Copia.gif" alt="Flr0c Copia" loading="lazy"><div class="cap">Flr0c Copia</div></div>
+    <div class="tile" data-src="HangClean.gif" data-label="Girata al petto (Hang Clean)" data-search="girata al petto (hang clean) hangclean.gif" title="Girata al petto (Hang Clean) (HangClean.gif)"><img src="HangClean.gif" alt="Girata al petto (Hang Clean)" loading="lazy"><div class="cap">Girata al petto (Hang Clean)</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Tirate al mento alla macchina (Leverage)" data-search="tirate al mento alla macchina (leverage) image001.gif" title="Tirate al mento alla macchina (Leverage) (image001.gif)"><img src="image001.gif" alt="Tirate al mento alla macchina (Leverage)" loading="lazy"><div class="cap">Tirate al mento alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Tirate al mento al Multipower" data-search="tirate al mento al multipower image002.gif" title="Tirate al mento al Multipower (image002.gif)"><img src="image002.gif" alt="Tirate al mento al Multipower" loading="lazy"><div class="cap">Tirate al mento al Multipower</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Tirate al mento con bilanciere" data-search="tirate al mento con bilanciere image003.gif" title="Tirate al mento con bilanciere (image003.gif)"><img src="image003.gif" alt="Tirate al mento con bilanciere" loading="lazy"><div class="cap">Tirate al mento con bilanciere</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Alzate laterali ai cavi" data-search="alzate laterali ai cavi image004.gif" title="Alzate laterali ai cavi (image004.gif)"><img src="image004.gif" alt="Alzate laterali ai cavi" loading="lazy"><div class="cap">Alzate laterali ai cavi</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Alzate laterali ai cavi (presa stretta)" data-search="alzate laterali ai cavi (presa stretta) image005.gif" title="Alzate laterali ai cavi (presa stretta) (image005.gif)"><img src="image005.gif" alt="Alzate laterali ai cavi (presa stretta)" loading="lazy"><div class="cap">Alzate laterali ai cavi (presa stretta)</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Alzate laterali un braccio ai cavi" data-search="alzate laterali un braccio ai cavi image006.gif" title="Alzate laterali un braccio ai cavi (image006.gif)"><img src="image006.gif" alt="Alzate laterali un braccio ai cavi" loading="lazy"><div class="cap">Alzate laterali un braccio ai cavi</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Tirate al mento un braccio ai cavi" data-search="tirate al mento un braccio ai cavi image007.gif" title="Tirate al mento un braccio ai cavi (image007.gif)"><img src="image007.gif" alt="Tirate al mento un braccio ai cavi" loading="lazy"><div class="cap">Tirate al mento un braccio ai cavi</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Alzate laterali seduto ai cavi" data-search="alzate laterali seduto ai cavi image008.gif" title="Alzate laterali seduto ai cavi (image008.gif)"><img src="image008.gif" alt="Alzate laterali seduto ai cavi" loading="lazy"><div class="cap">Alzate laterali seduto ai cavi</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Tirate al mento ai cavi" data-search="tirate al mento ai cavi image009.gif" title="Tirate al mento ai cavi (image009.gif)"><img src="image009.gif" alt="Tirate al mento ai cavi" loading="lazy"><div class="cap">Tirate al mento ai cavi</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Tirate al mento ai cavi con maniglie" data-search="tirate al mento ai cavi con maniglie image010.gif" title="Tirate al mento ai cavi con maniglie (image010.gif)"><img src="image010.gif" alt="Tirate al mento ai cavi con maniglie" loading="lazy"><div class="cap">Tirate al mento ai cavi con maniglie</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Alzate laterali su panca inclinata" data-search="alzate laterali su panca inclinata image011.gif" title="Alzate laterali su panca inclinata (image011.gif)"><img src="image011.gif" alt="Alzate laterali su panca inclinata" loading="lazy"><div class="cap">Alzate laterali su panca inclinata</div></div>
+    <div class="tile" data-src="image012.gif" data-label="Alzate laterali con manubri" data-search="alzate laterali con manubri image012.gif" title="Alzate laterali con manubri (image012.gif)"><img src="image012.gif" alt="Alzate laterali con manubri" loading="lazy"><div class="cap">Alzate laterali con manubri</div></div>
+    <div class="tile" data-src="image013.gif" data-label="Alzate laterali con manubri (Variante)" data-search="alzate laterali con manubri (variante) image013.gif" title="Alzate laterali con manubri (Variante) (image013.gif)"><img src="image013.gif" alt="Alzate laterali con manubri (Variante)" loading="lazy"><div class="cap">Alzate laterali con manubri (Variante)</div></div>
+    <div class="tile" data-src="image014.gif" data-label="Alzate laterali sdraiato su un fianco" data-search="alzate laterali sdraiato su un fianco image014.gif" title="Alzate laterali sdraiato su un fianco (image014.gif)"><img src="image014.gif" alt="Alzate laterali sdraiato su un fianco" loading="lazy"><div class="cap">Alzate laterali sdraiato su un fianco</div></div>
+    <div class="tile" data-src="image015.gif" data-label="Alzate laterali un braccio con manubrio" data-search="alzate laterali un braccio con manubrio image015.gif" title="Alzate laterali un braccio con manubrio (image015.gif)"><img src="image015.gif" alt="Alzate laterali un braccio con manubrio" loading="lazy"><div class="cap">Alzate laterali un braccio con manubrio</div></div>
+    <div class="tile" data-src="image016.gif" data-label="Tirate al mento un braccio con manubrio" data-search="tirate al mento un braccio con manubrio image016.gif" title="Tirate al mento un braccio con manubrio (image016.gif)"><img src="image016.gif" alt="Tirate al mento un braccio con manubrio" loading="lazy"><div class="cap">Tirate al mento un braccio con manubrio</div></div>
+    <div class="tile" data-src="image017.gif" data-label="Alzate laterali (Figura a 8)" data-search="alzate laterali (figura a 8) image017.gif" title="Alzate laterali (Figura a 8) (image017.gif)"><img src="image017.gif" alt="Alzate laterali (Figura a 8)" loading="lazy"><div class="cap">Alzate laterali (Figura a 8)</div></div>
+    <div class="tile" data-src="image018.gif" data-label="Tirate al mento con manubri" data-search="tirate al mento con manubri image018.gif" title="Tirate al mento con manubri (image018.gif)"><img src="image018.gif" alt="Tirate al mento con manubri" loading="lazy"><div class="cap">Tirate al mento con manubri</div></div>
+    <div class="tile" data-src="image019.gif" data-label="Alzate laterali a braccio esteso alla macchina" data-search="alzate laterali a braccio esteso alla macchina image019.gif" title="Alzate laterali a braccio esteso alla macchina (image019.gif)"><img src="image019.gif" alt="Alzate laterali a braccio esteso alla macchina" loading="lazy"><div class="cap">Alzate laterali a braccio esteso alla macchina</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Alzate laterali alla macchina" data-search="alzate laterali alla macchina image020.gif" title="Alzate laterali alla macchina (image020.gif)"><img src="image020.gif" alt="Alzate laterali alla macchina" loading="lazy"><div class="cap">Alzate laterali alla macchina</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Alzate laterali alla macchina (Variante 2)" data-search="alzate laterali alla macchina (variante 2) image021.gif" title="Alzate laterali alla macchina (Variante 2) (image021.gif)"><img src="image021.gif" alt="Alzate laterali alla macchina (Variante 2)" loading="lazy"><div class="cap">Alzate laterali alla macchina (Variante 2)</div></div>
+    <div class="tile" data-src="image022.gif" data-label="Alzate laterali alla macchina (Hammer Strength)" data-search="alzate laterali alla macchina (hammer strength) image022.gif" title="Alzate laterali alla macchina (Hammer Strength) (image022.gif)"><img src="image022.gif" alt="Alzate laterali alla macchina (Hammer Strength)" loading="lazy"><div class="cap">Alzate laterali alla macchina (Hammer Strength)</div></div>
+    <div class="tile" data-src="image023.gif" data-label="Alzate laterali alla macchina (Dettaglio)" data-search="alzate laterali alla macchina (dettaglio) image023.gif" title="Alzate laterali alla macchina (Dettaglio) (image023.gif)"><img src="image023.gif" alt="Alzate laterali alla macchina (Dettaglio)" loading="lazy"><div class="cap">Alzate laterali alla macchina (Dettaglio)</div></div>
+    <div class="tile" data-src="TirateAlMentoGab.gif" data-label="Tirate al mento (Esecuzione)" data-search="tirate al mento (esecuzione) tiratealmentogab.gif" title="Tirate al mento (Esecuzione) (TirateAlMentoGab.gif)"><img src="TirateAlMentoGab.gif" alt="Tirate al mento (Esecuzione)" loading="lazy"><div class="cap">Tirate al mento (Esecuzione)</div></div>
+    <div class="tile" data-src="TirateAlmentoPresaLarga.gif" data-label="Tirate al mento presa larga" data-search="tirate al mento presa larga tiratealmentopresalarga.gif" title="Tirate al mento presa larga (TirateAlmentoPresaLarga.gif)"><img src="TirateAlmentoPresaLarga.gif" alt="Tirate al mento presa larga" loading="lazy"><div class="cap">Tirate al mento presa larga</div></div>
+    <div class="tile" data-src="TirateMentoCorda.gif" data-label="Tirate al mento ai cavi con corda" data-search="tirate al mento ai cavi con corda tiratementocorda.gif" title="Tirate al mento ai cavi con corda (TirateMentoCorda.gif)"><img src="TirateMentoCorda.gif" alt="Tirate al mento ai cavi con corda" loading="lazy"><div class="cap">Tirate al mento ai cavi con corda</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
