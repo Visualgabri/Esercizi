@@ -4,57 +4,185 @@
   <meta charset="UTF-8">
   <title>Pliometria</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="Salto in basso verticale (Depth Jump)">
-    <img src="image002.gif" alt="Salto laterale ostacolo">
-    <img src="image003.gif" alt="Salto sul box (Box Jump)">
-    <img src="image004.gif" alt="Salto laterale sul box">
-    <img src="image005.gif" alt="Spostamenti laterali sul box">
-    <img src="image006.gif" alt="Marcia sul box (Step up dinamico)">
-    <img src="image007.gif" alt="Marcia saltata sul box">
-    <img src="image008.gif" alt="Marcia su box basso">
-    <img src="image009.gif" alt="Torsioni con bastone">
-    <img src="image010.gif" alt="Piegamenti pliometrici alternati">
-    <img src="image011.gif" alt="Piegamenti pliometrici un braccio su palla">
-    <img src="image012.gif" alt="Piegamenti con battito di mani (Clap Pushup)">
-    <img src="image013.gif" alt="Piegamenti con battito su palla">
-    <img src="image014.gif" alt="Piegamenti in caduta (Depth Pushup)">
-    <img src="image015.gif" alt="Salti ostacoli in serie">
-    <img src="image016.gif" alt="Balzi laterali (Bound)">
-    <img src="image017.gif" alt="Salto in lungo da caduta">
-    <img src="image018.gif" alt="Salto in lungo da fermo">
-    <img src="image019.gif" alt="Lancio palla medica ad arco (Chop)">
-    <img src="image020.gif" alt="Lancio palla medica dal petto">
-    <img src="image021.gif" alt="Lancio palla medica contro trampolino">
-    <img src="image022.gif" alt="Lancio diagonale palla medica (Chop)">
-    <img src="image023.gif" alt="Lancio frontale palla medica (Chop)">
-    <img src="image024.gif" alt="Balzi laterali con palla medica">
-    <img src="image025.gif" alt="Lancio palla medica dal petto sdraiato">
-    <img src="image026.gif" alt="Lancio palla medica un braccio">
-    <img src="image027.gif" alt="Lancio palla medica sopra la testa">
-    <img src="image028.gif" alt="Lancio palla medica con torsione seduto (dietro)">
-    <img src="image029.gif" alt="Lancio palla medica con torsione seduto (lato)">
-    <img src="image030.gif" alt="Torsioni seduto con palla medica">
-    <img src="image031.gif" alt="Torsioni seduto alla macchina con palla">
-    <img src="image032.gif" alt="Lancio laterale palla medica">
-    <img src="image033.gif" alt="Chop su una gamba con palla medica">
-    <img src="image034.gif" alt="Sit-up con palla medica">
-    <img src="image035.gif" alt="Salti affondo (Split Jump) con palla medica">
-    <img src="image036.gif" alt="Torsioni in piedi con palla medica">
-    <img src="image037.gif" alt="Torsioni in piedi alla macchina con palla">
-    <img src="image038.gif" alt="Torsioni in piedi (solo palla)">
-    <img src="image039.gif" alt="Lancio con torsione palla medica">
-    <img src="image040.gif" alt="Plank dinamico con palla medica">
-    <img src="image041.gif" alt="Salto in basso da piattaforma">
-    <img src="image042.gif" alt="Salti affondo (Split Jump)">
-    <img src="image043.gif" alt="Salto in basso dalle scale">
-    <img src="image044.gif" alt="Salti sulle scale">
+  <div class="topbar">
+    <span class="sector-title">Pliometria</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">44 / 44</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
   </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Pliometria/">
+    <div class="tile" data-src="image001.gif" data-label="Salto in basso verticale (Depth Jump)" data-search="salto in basso verticale (depth jump) image001.gif" title="Salto in basso verticale (Depth Jump) (image001.gif)"><img src="image001.gif" alt="Salto in basso verticale (Depth Jump)" loading="lazy"><div class="cap">Salto in basso verticale (Depth Jump)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Salto laterale ostacolo" data-search="salto laterale ostacolo image002.gif" title="Salto laterale ostacolo (image002.gif)"><img src="image002.gif" alt="Salto laterale ostacolo" loading="lazy"><div class="cap">Salto laterale ostacolo</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Salto sul box (Box Jump)" data-search="salto sul box (box jump) image003.gif" title="Salto sul box (Box Jump) (image003.gif)"><img src="image003.gif" alt="Salto sul box (Box Jump)" loading="lazy"><div class="cap">Salto sul box (Box Jump)</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Salto laterale sul box" data-search="salto laterale sul box image004.gif" title="Salto laterale sul box (image004.gif)"><img src="image004.gif" alt="Salto laterale sul box" loading="lazy"><div class="cap">Salto laterale sul box</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Spostamenti laterali sul box" data-search="spostamenti laterali sul box image005.gif" title="Spostamenti laterali sul box (image005.gif)"><img src="image005.gif" alt="Spostamenti laterali sul box" loading="lazy"><div class="cap">Spostamenti laterali sul box</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Marcia sul box (Step up dinamico)" data-search="marcia sul box (step up dinamico) image006.gif" title="Marcia sul box (Step up dinamico) (image006.gif)"><img src="image006.gif" alt="Marcia sul box (Step up dinamico)" loading="lazy"><div class="cap">Marcia sul box (Step up dinamico)</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Marcia saltata sul box" data-search="marcia saltata sul box image007.gif" title="Marcia saltata sul box (image007.gif)"><img src="image007.gif" alt="Marcia saltata sul box" loading="lazy"><div class="cap">Marcia saltata sul box</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Marcia su box basso" data-search="marcia su box basso image008.gif" title="Marcia su box basso (image008.gif)"><img src="image008.gif" alt="Marcia su box basso" loading="lazy"><div class="cap">Marcia su box basso</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Torsioni con bastone" data-search="torsioni con bastone image009.gif" title="Torsioni con bastone (image009.gif)"><img src="image009.gif" alt="Torsioni con bastone" loading="lazy"><div class="cap">Torsioni con bastone</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Piegamenti pliometrici alternati" data-search="piegamenti pliometrici alternati image010.gif" title="Piegamenti pliometrici alternati (image010.gif)"><img src="image010.gif" alt="Piegamenti pliometrici alternati" loading="lazy"><div class="cap">Piegamenti pliometrici alternati</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Piegamenti pliometrici un braccio su palla" data-search="piegamenti pliometrici un braccio su palla image011.gif" title="Piegamenti pliometrici un braccio su palla (image011.gif)"><img src="image011.gif" alt="Piegamenti pliometrici un braccio su palla" loading="lazy"><div class="cap">Piegamenti pliometrici un braccio su palla</div></div>
+    <div class="tile" data-src="image012.gif" data-label="Piegamenti con battito di mani (Clap Pushup)" data-search="piegamenti con battito di mani (clap pushup) image012.gif" title="Piegamenti con battito di mani (Clap Pushup) (image012.gif)"><img src="image012.gif" alt="Piegamenti con battito di mani (Clap Pushup)" loading="lazy"><div class="cap">Piegamenti con battito di mani (Clap Pushup)</div></div>
+    <div class="tile" data-src="image013.gif" data-label="Piegamenti con battito su palla" data-search="piegamenti con battito su palla image013.gif" title="Piegamenti con battito su palla (image013.gif)"><img src="image013.gif" alt="Piegamenti con battito su palla" loading="lazy"><div class="cap">Piegamenti con battito su palla</div></div>
+    <div class="tile" data-src="image014.gif" data-label="Piegamenti in caduta (Depth Pushup)" data-search="piegamenti in caduta (depth pushup) image014.gif" title="Piegamenti in caduta (Depth Pushup) (image014.gif)"><img src="image014.gif" alt="Piegamenti in caduta (Depth Pushup)" loading="lazy"><div class="cap">Piegamenti in caduta (Depth Pushup)</div></div>
+    <div class="tile" data-src="image015.gif" data-label="Salti ostacoli in serie" data-search="salti ostacoli in serie image015.gif" title="Salti ostacoli in serie (image015.gif)"><img src="image015.gif" alt="Salti ostacoli in serie" loading="lazy"><div class="cap">Salti ostacoli in serie</div></div>
+    <div class="tile" data-src="image016.gif" data-label="Balzi laterali (Bound)" data-search="balzi laterali (bound) image016.gif" title="Balzi laterali (Bound) (image016.gif)"><img src="image016.gif" alt="Balzi laterali (Bound)" loading="lazy"><div class="cap">Balzi laterali (Bound)</div></div>
+    <div class="tile" data-src="image017.gif" data-label="Salto in lungo da caduta" data-search="salto in lungo da caduta image017.gif" title="Salto in lungo da caduta (image017.gif)"><img src="image017.gif" alt="Salto in lungo da caduta" loading="lazy"><div class="cap">Salto in lungo da caduta</div></div>
+    <div class="tile" data-src="image018.gif" data-label="Salto in lungo da fermo" data-search="salto in lungo da fermo image018.gif" title="Salto in lungo da fermo (image018.gif)"><img src="image018.gif" alt="Salto in lungo da fermo" loading="lazy"><div class="cap">Salto in lungo da fermo</div></div>
+    <div class="tile" data-src="image019.gif" data-label="Lancio palla medica ad arco (Chop)" data-search="lancio palla medica ad arco (chop) image019.gif" title="Lancio palla medica ad arco (Chop) (image019.gif)"><img src="image019.gif" alt="Lancio palla medica ad arco (Chop)" loading="lazy"><div class="cap">Lancio palla medica ad arco (Chop)</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Lancio palla medica dal petto" data-search="lancio palla medica dal petto image020.gif" title="Lancio palla medica dal petto (image020.gif)"><img src="image020.gif" alt="Lancio palla medica dal petto" loading="lazy"><div class="cap">Lancio palla medica dal petto</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Lancio palla medica contro trampolino" data-search="lancio palla medica contro trampolino image021.gif" title="Lancio palla medica contro trampolino (image021.gif)"><img src="image021.gif" alt="Lancio palla medica contro trampolino" loading="lazy"><div class="cap">Lancio palla medica contro trampolino</div></div>
+    <div class="tile" data-src="image022.gif" data-label="Lancio diagonale palla medica (Chop)" data-search="lancio diagonale palla medica (chop) image022.gif" title="Lancio diagonale palla medica (Chop) (image022.gif)"><img src="image022.gif" alt="Lancio diagonale palla medica (Chop)" loading="lazy"><div class="cap">Lancio diagonale palla medica (Chop)</div></div>
+    <div class="tile" data-src="image023.gif" data-label="Lancio frontale palla medica (Chop)" data-search="lancio frontale palla medica (chop) image023.gif" title="Lancio frontale palla medica (Chop) (image023.gif)"><img src="image023.gif" alt="Lancio frontale palla medica (Chop)" loading="lazy"><div class="cap">Lancio frontale palla medica (Chop)</div></div>
+    <div class="tile" data-src="image024.gif" data-label="Balzi laterali con palla medica" data-search="balzi laterali con palla medica image024.gif" title="Balzi laterali con palla medica (image024.gif)"><img src="image024.gif" alt="Balzi laterali con palla medica" loading="lazy"><div class="cap">Balzi laterali con palla medica</div></div>
+    <div class="tile" data-src="image025.gif" data-label="Lancio palla medica dal petto sdraiato" data-search="lancio palla medica dal petto sdraiato image025.gif" title="Lancio palla medica dal petto sdraiato (image025.gif)"><img src="image025.gif" alt="Lancio palla medica dal petto sdraiato" loading="lazy"><div class="cap">Lancio palla medica dal petto sdraiato</div></div>
+    <div class="tile" data-src="image026.gif" data-label="Lancio palla medica un braccio" data-search="lancio palla medica un braccio image026.gif" title="Lancio palla medica un braccio (image026.gif)"><img src="image026.gif" alt="Lancio palla medica un braccio" loading="lazy"><div class="cap">Lancio palla medica un braccio</div></div>
+    <div class="tile" data-src="image027.gif" data-label="Lancio palla medica sopra la testa" data-search="lancio palla medica sopra la testa image027.gif" title="Lancio palla medica sopra la testa (image027.gif)"><img src="image027.gif" alt="Lancio palla medica sopra la testa" loading="lazy"><div class="cap">Lancio palla medica sopra la testa</div></div>
+    <div class="tile" data-src="image028.gif" data-label="Lancio palla medica con torsione seduto (dietro)" data-search="lancio palla medica con torsione seduto (dietro) image028.gif" title="Lancio palla medica con torsione seduto (dietro) (image028.gif)"><img src="image028.gif" alt="Lancio palla medica con torsione seduto (dietro)" loading="lazy"><div class="cap">Lancio palla medica con torsione seduto (dietro)</div></div>
+    <div class="tile" data-src="image029.gif" data-label="Lancio palla medica con torsione seduto (lato)" data-search="lancio palla medica con torsione seduto (lato) image029.gif" title="Lancio palla medica con torsione seduto (lato) (image029.gif)"><img src="image029.gif" alt="Lancio palla medica con torsione seduto (lato)" loading="lazy"><div class="cap">Lancio palla medica con torsione seduto (lato)</div></div>
+    <div class="tile" data-src="image030.gif" data-label="Torsioni seduto con palla medica" data-search="torsioni seduto con palla medica image030.gif" title="Torsioni seduto con palla medica (image030.gif)"><img src="image030.gif" alt="Torsioni seduto con palla medica" loading="lazy"><div class="cap">Torsioni seduto con palla medica</div></div>
+    <div class="tile" data-src="image031.gif" data-label="Torsioni seduto alla macchina con palla" data-search="torsioni seduto alla macchina con palla image031.gif" title="Torsioni seduto alla macchina con palla (image031.gif)"><img src="image031.gif" alt="Torsioni seduto alla macchina con palla" loading="lazy"><div class="cap">Torsioni seduto alla macchina con palla</div></div>
+    <div class="tile" data-src="image032.gif" data-label="Lancio laterale palla medica" data-search="lancio laterale palla medica image032.gif" title="Lancio laterale palla medica (image032.gif)"><img src="image032.gif" alt="Lancio laterale palla medica" loading="lazy"><div class="cap">Lancio laterale palla medica</div></div>
+    <div class="tile" data-src="image033.gif" data-label="Chop su una gamba con palla medica" data-search="chop su una gamba con palla medica image033.gif" title="Chop su una gamba con palla medica (image033.gif)"><img src="image033.gif" alt="Chop su una gamba con palla medica" loading="lazy"><div class="cap">Chop su una gamba con palla medica</div></div>
+    <div class="tile" data-src="image034.gif" data-label="Sit-up con palla medica" data-search="sit-up con palla medica image034.gif" title="Sit-up con palla medica (image034.gif)"><img src="image034.gif" alt="Sit-up con palla medica" loading="lazy"><div class="cap">Sit-up con palla medica</div></div>
+    <div class="tile" data-src="image035.gif" data-label="Salti affondo (Split Jump) con palla medica" data-search="salti affondo (split jump) con palla medica image035.gif" title="Salti affondo (Split Jump) con palla medica (image035.gif)"><img src="image035.gif" alt="Salti affondo (Split Jump) con palla medica" loading="lazy"><div class="cap">Salti affondo (Split Jump) con palla medica</div></div>
+    <div class="tile" data-src="image036.gif" data-label="Torsioni in piedi con palla medica" data-search="torsioni in piedi con palla medica image036.gif" title="Torsioni in piedi con palla medica (image036.gif)"><img src="image036.gif" alt="Torsioni in piedi con palla medica" loading="lazy"><div class="cap">Torsioni in piedi con palla medica</div></div>
+    <div class="tile" data-src="image037.gif" data-label="Torsioni in piedi alla macchina con palla" data-search="torsioni in piedi alla macchina con palla image037.gif" title="Torsioni in piedi alla macchina con palla (image037.gif)"><img src="image037.gif" alt="Torsioni in piedi alla macchina con palla" loading="lazy"><div class="cap">Torsioni in piedi alla macchina con palla</div></div>
+    <div class="tile" data-src="image038.gif" data-label="Torsioni in piedi (solo palla)" data-search="torsioni in piedi (solo palla) image038.gif" title="Torsioni in piedi (solo palla) (image038.gif)"><img src="image038.gif" alt="Torsioni in piedi (solo palla)" loading="lazy"><div class="cap">Torsioni in piedi (solo palla)</div></div>
+    <div class="tile" data-src="image039.gif" data-label="Lancio con torsione palla medica" data-search="lancio con torsione palla medica image039.gif" title="Lancio con torsione palla medica (image039.gif)"><img src="image039.gif" alt="Lancio con torsione palla medica" loading="lazy"><div class="cap">Lancio con torsione palla medica</div></div>
+    <div class="tile" data-src="image040.gif" data-label="Plank dinamico con palla medica" data-search="plank dinamico con palla medica image040.gif" title="Plank dinamico con palla medica (image040.gif)"><img src="image040.gif" alt="Plank dinamico con palla medica" loading="lazy"><div class="cap">Plank dinamico con palla medica</div></div>
+    <div class="tile" data-src="image041.gif" data-label="Salto in basso da piattaforma" data-search="salto in basso da piattaforma image041.gif" title="Salto in basso da piattaforma (image041.gif)"><img src="image041.gif" alt="Salto in basso da piattaforma" loading="lazy"><div class="cap">Salto in basso da piattaforma</div></div>
+    <div class="tile" data-src="image042.gif" data-label="Salti affondo (Split Jump)" data-search="salti affondo (split jump) image042.gif" title="Salti affondo (Split Jump) (image042.gif)"><img src="image042.gif" alt="Salti affondo (Split Jump)" loading="lazy"><div class="cap">Salti affondo (Split Jump)</div></div>
+    <div class="tile" data-src="image043.gif" data-label="Salto in basso dalle scale" data-search="salto in basso dalle scale image043.gif" title="Salto in basso dalle scale (image043.gif)"><img src="image043.gif" alt="Salto in basso dalle scale" loading="lazy"><div class="cap">Salto in basso dalle scale</div></div>
+    <div class="tile" data-src="image044.gif" data-label="Salti sulle scale" data-search="salti sulle scale image044.gif" title="Salti sulle scale (image044.gif)"><img src="image044.gif" alt="Salti sulle scale" loading="lazy"><div class="cap">Salti sulle scale</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
