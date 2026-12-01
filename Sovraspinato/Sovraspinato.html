@@ -4,25 +4,154 @@
   <meta charset="UTF-8">
   <title>Sovraspinato</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="Extrarotazioni a 90 gradi alla macchina (angolato)">
-    <img src="image002.gif" alt="Extrarotazioni seduto ai cavi (gomito basso)">
-    <img src="image003.gif" alt="Extrarotazioni in piedi ai cavi (gomito basso)">
-    <img src="image004.gif" alt="Extrarotazioni a 90 gradi ai cavi (L-Fly)">
-    <img src="image005.gif" alt="Extrarotazioni su panca declinata con manubrio">
-    <img src="image006.gif" alt="Extrarotazioni sdraiato su fianco con manubrio">
-    <img src="image007.gif" alt="Extrarotazioni seduto con manubrio (gomito sul ginocchio)">
-    <img src="image008.gif" alt="Extrarotazioni in piedi con manubrio (con supporto)">
-    <img src="image009.gif" alt="Extrarotazioni a 90 gradi in piedi con manubri">
-    <img src="image010.gif" alt="Extrarotazioni alla macchina (gomito basso)">
-    <img src="image011.gif" alt="Extrarotazioni a 90 gradi alla macchina">
-    <img src="ExtraRotPancaManubrio.gif" alt="Extrarotazioni su panca con manubrio">
+  <div class="topbar">
+    <span class="sector-title">Sovraspinato</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">13 / 13</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
   </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Sovraspinato/">
+    <div class="tile" data-src="ExtrarotazioniAlTRXAGomitiAlti.gif" data-label="Extrarotazioni Al TRXA Gomiti Alti" data-search="extrarotazioni al trxa gomiti alti extrarotazionialtrxagomitialti.gif" title="Extrarotazioni Al TRXA Gomiti Alti (ExtrarotazioniAlTRXAGomitiAlti.gif)"><img src="ExtrarotazioniAlTRXAGomitiAlti.gif" alt="Extrarotazioni Al TRXA Gomiti Alti" loading="lazy"><div class="cap">Extrarotazioni Al TRXA Gomiti Alti</div></div>
+    <div class="tile" data-src="ExtraRotPancaManubrio.gif" data-label="Extrarotazioni su panca con manubrio" data-search="extrarotazioni su panca con manubrio extrarotpancamanubrio.gif" title="Extrarotazioni su panca con manubrio (ExtraRotPancaManubrio.gif)"><img src="ExtraRotPancaManubrio.gif" alt="Extrarotazioni su panca con manubrio" loading="lazy"><div class="cap">Extrarotazioni su panca con manubrio</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Extrarotazioni a 90 gradi alla macchina (angolato)" data-search="extrarotazioni a 90 gradi alla macchina (angolato) image001.gif" title="Extrarotazioni a 90 gradi alla macchina (angolato) (image001.gif)"><img src="image001.gif" alt="Extrarotazioni a 90 gradi alla macchina (angolato)" loading="lazy"><div class="cap">Extrarotazioni a 90 gradi alla macchina (angolato)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Extrarotazioni seduto ai cavi (gomito basso)" data-search="extrarotazioni seduto ai cavi (gomito basso) image002.gif" title="Extrarotazioni seduto ai cavi (gomito basso) (image002.gif)"><img src="image002.gif" alt="Extrarotazioni seduto ai cavi (gomito basso)" loading="lazy"><div class="cap">Extrarotazioni seduto ai cavi (gomito basso)</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Extrarotazioni in piedi ai cavi (gomito basso)" data-search="extrarotazioni in piedi ai cavi (gomito basso) image003.gif" title="Extrarotazioni in piedi ai cavi (gomito basso) (image003.gif)"><img src="image003.gif" alt="Extrarotazioni in piedi ai cavi (gomito basso)" loading="lazy"><div class="cap">Extrarotazioni in piedi ai cavi (gomito basso)</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Extrarotazioni a 90 gradi ai cavi (L-Fly)" data-search="extrarotazioni a 90 gradi ai cavi (l-fly) image004.gif" title="Extrarotazioni a 90 gradi ai cavi (L-Fly) (image004.gif)"><img src="image004.gif" alt="Extrarotazioni a 90 gradi ai cavi (L-Fly)" loading="lazy"><div class="cap">Extrarotazioni a 90 gradi ai cavi (L-Fly)</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Extrarotazioni su panca declinata con manubrio" data-search="extrarotazioni su panca declinata con manubrio image005.gif" title="Extrarotazioni su panca declinata con manubrio (image005.gif)"><img src="image005.gif" alt="Extrarotazioni su panca declinata con manubrio" loading="lazy"><div class="cap">Extrarotazioni su panca declinata con manubrio</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Extrarotazioni sdraiato su fianco con manubrio" data-search="extrarotazioni sdraiato su fianco con manubrio image006.gif" title="Extrarotazioni sdraiato su fianco con manubrio (image006.gif)"><img src="image006.gif" alt="Extrarotazioni sdraiato su fianco con manubrio" loading="lazy"><div class="cap">Extrarotazioni sdraiato su fianco con manubrio</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Extrarotazioni seduto con manubrio (gomito sul ginocchio)" data-search="extrarotazioni seduto con manubrio (gomito sul ginocchio) image007.gif" title="Extrarotazioni seduto con manubrio (gomito sul ginocchio) (image007.gif)"><img src="image007.gif" alt="Extrarotazioni seduto con manubrio (gomito sul ginocchio)" loading="lazy"><div class="cap">Extrarotazioni seduto con manubrio (gomito sul ginocchio)</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Extrarotazioni in piedi con manubrio (con supporto)" data-search="extrarotazioni in piedi con manubrio (con supporto) image008.gif" title="Extrarotazioni in piedi con manubrio (con supporto) (image008.gif)"><img src="image008.gif" alt="Extrarotazioni in piedi con manubrio (con supporto)" loading="lazy"><div class="cap">Extrarotazioni in piedi con manubrio (con supporto)</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Extrarotazioni a 90 gradi in piedi con manubri" data-search="extrarotazioni a 90 gradi in piedi con manubri image009.gif" title="Extrarotazioni a 90 gradi in piedi con manubri (image009.gif)"><img src="image009.gif" alt="Extrarotazioni a 90 gradi in piedi con manubri" loading="lazy"><div class="cap">Extrarotazioni a 90 gradi in piedi con manubri</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Extrarotazioni alla macchina (gomito basso)" data-search="extrarotazioni alla macchina (gomito basso) image010.gif" title="Extrarotazioni alla macchina (gomito basso) (image010.gif)"><img src="image010.gif" alt="Extrarotazioni alla macchina (gomito basso)" loading="lazy"><div class="cap">Extrarotazioni alla macchina (gomito basso)</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Extrarotazioni a 90 gradi alla macchina" data-search="extrarotazioni a 90 gradi alla macchina image011.gif" title="Extrarotazioni a 90 gradi alla macchina (image011.gif)"><img src="image011.gif" alt="Extrarotazioni a 90 gradi alla macchina" loading="lazy"><div class="cap">Extrarotazioni a 90 gradi alla macchina</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
