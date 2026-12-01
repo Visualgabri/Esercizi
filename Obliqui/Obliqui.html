@@ -4,78 +4,207 @@
   <meta charset="UTF-8">
   <title>Obliqui</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="CrunchAbduzioneGamba.gif" alt="Crunch con abduzione gamba">
-    <img src="CrunchObliquiDisteso.gif" alt="Crunch obliqui disteso">
-    <img src="ElevateCoreCrunchObliqui.gif" alt="Crunch obliqui su panca Elevate">
-    <img src="FlessLatManHpx.gif" alt="Flessioni laterali su iperextension">
-    <img src="ObliquesBench.gif" alt="Obliqui su panca specifica">
-    <img src="ObliquiSuPanca.gif" alt="Obliqui su panca">
-    <img src="PlankTorsione.gif" alt="Plank con torsione">
-    <img src="image001.gif" alt="Crunch con torsione su inclinata (Petto)">
-    <img src="image002.gif" alt="Crunch con torsione su inclinata (Collo)">
-    <img src="image003.gif" alt="Sit-up con torsione su inclinata">
-    <img src="image004.gif" alt="Torsioni da sdraiato gambe piegate">
-    <img src="image005.gif" alt="Torsioni da sdraiato gambe tese">
-    <img src="image006.gif" alt="Flessioni laterali con palla medica">
-    <img src="image007.gif" alt="Plank laterale dinamico (Side Bridge Raise)">
-    <img src="image008.gif" alt="Crunch con torsione su palla (Mani alla testa)">
-    <img src="image009.gif" alt="Crunch con torsione (Mani al petto)">
-    <img src="image010.gif" alt="Crunch con torsione (Mani alla testa)">
-    <img src="image011.gif" alt="Sit-up con torsione (Mani al collo)">
-    <img src="image012.gif" alt="Sit-up con torsione (Mani alle spalle)">
-    <img src="image013.gif" alt="Sit-up con torsione (Mani al collo 2)">
-    <img src="image014.gif" alt="Torsioni ai cavi (basso verso alto)">
-    <img src="image015.gif" alt="Torsioni seduto ai cavi">
-    <img src="image016.gif" alt="Torsioni seduto ai cavi (B)">
-    <img src="image017.gif" alt="Flessioni laterali ai cavi">
-    <img src="image018.gif" alt="Crunch con torsione in piedi ai cavi">
-    <img src="image019.gif" alt="Torsioni del busto ai cavi">
-    <img src="image020.gif" alt="Torsioni ai cavi (alto verso basso)">
-    <img src="image021.gif" alt="Flessioni laterali su panca 45 (Manubrio)">
-    <img src="image022.gif" alt="Flessioni laterali con manubrio">
-    <img src="image023.gif" alt="Torsioni da sdraiato con palla">
-    <img src="image024.gif" alt="Flessioni laterali con palla">
-    <img src="image025.gif" alt="Torsioni in ginocchio alla macchina">
-    <img src="image026.gif" alt="Torsioni da sdraiato alla macchina">
-    <img src="image027.gif" alt="Crunch laterale seduto alla macchina">
-    <img src="image028.gif" alt="Crunch torsione seduto alla macchina">
-    <img src="image029.gif" alt="Flessioni laterali alla macchina">
-    <img src="image030.gif" alt="Crunch laterale alla macchina">
-    <img src="image031.gif" alt="Flessioni laterali al Multipower">
-    <img src="image032.gif" alt="Flessioni laterali in piedi alla macchina">
-    <img src="image033.gif" alt="Crunch torsione in piedi alla macchina">
-    <img src="image034.gif" alt="Torsioni alla macchina (Leverage)">
-    <img src="image035.gif" alt="Torsioni alla macchina (Leverage C)">
-    <img src="image036.gif" alt="Torsioni alla macchina (Senza maniglie)">
-    <img src="image037.gif" alt="Torsioni busto fermo alla macchina">
-    <img src="image038.gif" alt="Sollevamento laterale bacino su AbCoaster">
-    <img src="image039.gif" alt="Flessioni laterali zavorrate su panca 45">
-    <img src="image040.gif" alt="Flessioni laterali zavorrate su panca 45 (2)">
-    <img src="image041.gif" alt="Crunch con torsione su inclinata zavorrato">
-    <img src="image042.gif" alt="Sit-up con torsione su inclinata zavorrato">
-    <img src="image043.gif" alt="Torsioni da sdraiato gambe piegate zavorrate">
-    <img src="image044.gif" alt="Flessioni laterali su palla zavorrate">
-    <img src="image045.gif" alt="Crunch laterale zavorrato">
-    <img src="image046.gif" alt="Crunch con torsione zavorrato">
-    <img src="image047.gif" alt="Crunch con torsione su palla zavorrato">
-    <img src="image048.gif" alt="Sit-up con torsione su inclinata zavorrato">
-    <img src="image049.gif" alt="Sit-up con torsione zavorrato">
-    <img src="image050.gif" alt="Sit-up con torsione assistito">
-    <img src="image051.gif" alt="Sit-up con torsione incrociato zavorrato">
-    <img src="image052.gif" alt="Plank laterale angolato">
-    <img src="image053.gif" alt="Plank laterale ginocchia piegate">
-    <img src="image054.gif" alt="Plank su palla con torsione">
-    <img src="ncmJrV.gif" alt="Torsioni del busto con bastone">
-    <img src="obliquigamba.gif" alt="Crunch obliqui gamba accavallata">
-  <img src="C:\Repos\Esercizi\Obliqui\FarmerWalkUnBraccio.gif" alt=""><img src="C:\Repos\Esercizi\Obliqui\PlankLat.png" alt=""><img src="C:\Repos\Esercizi\Obliqui\FlessLatHpxPesoLat.gif" alt=""></div>
+  <div class="topbar">
+    <span class="sector-title">Obliqui</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">66 / 66</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
+  </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Obliqui/">
+    <div class="tile" data-src="CrunchAbduzioneGamba.gif" data-label="Crunch con abduzione gamba" data-search="crunch con abduzione gamba crunchabduzionegamba.gif" title="Crunch con abduzione gamba (CrunchAbduzioneGamba.gif)"><img src="CrunchAbduzioneGamba.gif" alt="Crunch con abduzione gamba" loading="lazy"><div class="cap">Crunch con abduzione gamba</div></div>
+    <div class="tile" data-src="CrunchObliquiDisteso.gif" data-label="Crunch obliqui disteso" data-search="crunch obliqui disteso crunchobliquidisteso.gif" title="Crunch obliqui disteso (CrunchObliquiDisteso.gif)"><img src="CrunchObliquiDisteso.gif" alt="Crunch obliqui disteso" loading="lazy"><div class="cap">Crunch obliqui disteso</div></div>
+    <div class="tile" data-src="ElevateCoreCrunchObliqui.gif" data-label="Crunch obliqui su panca Elevate" data-search="crunch obliqui su panca elevate elevatecorecrunchobliqui.gif" title="Crunch obliqui su panca Elevate (ElevateCoreCrunchObliqui.gif)"><img src="ElevateCoreCrunchObliqui.gif" alt="Crunch obliqui su panca Elevate" loading="lazy"><div class="cap">Crunch obliqui su panca Elevate</div></div>
+    <div class="tile" data-src="FarmerWalkUnBraccio.gif" data-label="Farmer Walk Un Braccio" data-search="farmer walk un braccio farmerwalkunbraccio.gif" title="Farmer Walk Un Braccio (FarmerWalkUnBraccio.gif)"><img src="FarmerWalkUnBraccio.gif" alt="Farmer Walk Un Braccio" loading="lazy"><div class="cap">Farmer Walk Un Braccio</div></div>
+    <div class="tile" data-src="FlessLatHpxPesoLat.gif" data-label="Fless Lat Hpx Peso Lat" data-search="fless lat hpx peso lat flesslathpxpesolat.gif" title="Fless Lat Hpx Peso Lat (FlessLatHpxPesoLat.gif)"><img src="FlessLatHpxPesoLat.gif" alt="Fless Lat Hpx Peso Lat" loading="lazy"><div class="cap">Fless Lat Hpx Peso Lat</div></div>
+    <div class="tile" data-src="FlessLatManHpx.gif" data-label="Flessioni laterali su iperextension" data-search="flessioni laterali su iperextension flesslatmanhpx.gif" title="Flessioni laterali su iperextension (FlessLatManHpx.gif)"><img src="FlessLatManHpx.gif" alt="Flessioni laterali su iperextension" loading="lazy"><div class="cap">Flessioni laterali su iperextension</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Crunch con torsione su inclinata (Petto)" data-search="crunch con torsione su inclinata (petto) image001.gif" title="Crunch con torsione su inclinata (Petto) (image001.gif)"><img src="image001.gif" alt="Crunch con torsione su inclinata (Petto)" loading="lazy"><div class="cap">Crunch con torsione su inclinata (Petto)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Crunch con torsione su inclinata (Collo)" data-search="crunch con torsione su inclinata (collo) image002.gif" title="Crunch con torsione su inclinata (Collo) (image002.gif)"><img src="image002.gif" alt="Crunch con torsione su inclinata (Collo)" loading="lazy"><div class="cap">Crunch con torsione su inclinata (Collo)</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Sit-up con torsione su inclinata" data-search="sit-up con torsione su inclinata image003.gif" title="Sit-up con torsione su inclinata (image003.gif)"><img src="image003.gif" alt="Sit-up con torsione su inclinata" loading="lazy"><div class="cap">Sit-up con torsione su inclinata</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Torsioni da sdraiato gambe piegate" data-search="torsioni da sdraiato gambe piegate image004.gif" title="Torsioni da sdraiato gambe piegate (image004.gif)"><img src="image004.gif" alt="Torsioni da sdraiato gambe piegate" loading="lazy"><div class="cap">Torsioni da sdraiato gambe piegate</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Torsioni da sdraiato gambe tese" data-search="torsioni da sdraiato gambe tese image005.gif" title="Torsioni da sdraiato gambe tese (image005.gif)"><img src="image005.gif" alt="Torsioni da sdraiato gambe tese" loading="lazy"><div class="cap">Torsioni da sdraiato gambe tese</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Flessioni laterali con palla medica" data-search="flessioni laterali con palla medica image006.gif" title="Flessioni laterali con palla medica (image006.gif)"><img src="image006.gif" alt="Flessioni laterali con palla medica" loading="lazy"><div class="cap">Flessioni laterali con palla medica</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Plank laterale dinamico (Side Bridge Raise)" data-search="plank laterale dinamico (side bridge raise) image007.gif" title="Plank laterale dinamico (Side Bridge Raise) (image007.gif)"><img src="image007.gif" alt="Plank laterale dinamico (Side Bridge Raise)" loading="lazy"><div class="cap">Plank laterale dinamico (Side Bridge Raise)</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Crunch con torsione su palla (Mani alla testa)" data-search="crunch con torsione su palla (mani alla testa) image008.gif" title="Crunch con torsione su palla (Mani alla testa) (image008.gif)"><img src="image008.gif" alt="Crunch con torsione su palla (Mani alla testa)" loading="lazy"><div class="cap">Crunch con torsione su palla (Mani alla testa)</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Crunch con torsione (Mani al petto)" data-search="crunch con torsione (mani al petto) image009.gif" title="Crunch con torsione (Mani al petto) (image009.gif)"><img src="image009.gif" alt="Crunch con torsione (Mani al petto)" loading="lazy"><div class="cap">Crunch con torsione (Mani al petto)</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Crunch con torsione (Mani alla testa)" data-search="crunch con torsione (mani alla testa) image010.gif" title="Crunch con torsione (Mani alla testa) (image010.gif)"><img src="image010.gif" alt="Crunch con torsione (Mani alla testa)" loading="lazy"><div class="cap">Crunch con torsione (Mani alla testa)</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Sit-up con torsione (Mani al collo)" data-search="sit-up con torsione (mani al collo) image011.gif" title="Sit-up con torsione (Mani al collo) (image011.gif)"><img src="image011.gif" alt="Sit-up con torsione (Mani al collo)" loading="lazy"><div class="cap">Sit-up con torsione (Mani al collo)</div></div>
+    <div class="tile" data-src="image012.gif" data-label="Sit-up con torsione (Mani alle spalle)" data-search="sit-up con torsione (mani alle spalle) image012.gif" title="Sit-up con torsione (Mani alle spalle) (image012.gif)"><img src="image012.gif" alt="Sit-up con torsione (Mani alle spalle)" loading="lazy"><div class="cap">Sit-up con torsione (Mani alle spalle)</div></div>
+    <div class="tile" data-src="image013.gif" data-label="Sit-up con torsione (Mani al collo 2)" data-search="sit-up con torsione (mani al collo 2) image013.gif" title="Sit-up con torsione (Mani al collo 2) (image013.gif)"><img src="image013.gif" alt="Sit-up con torsione (Mani al collo 2)" loading="lazy"><div class="cap">Sit-up con torsione (Mani al collo 2)</div></div>
+    <div class="tile" data-src="image014.gif" data-label="Torsioni ai cavi (basso verso alto)" data-search="torsioni ai cavi (basso verso alto) image014.gif" title="Torsioni ai cavi (basso verso alto) (image014.gif)"><img src="image014.gif" alt="Torsioni ai cavi (basso verso alto)" loading="lazy"><div class="cap">Torsioni ai cavi (basso verso alto)</div></div>
+    <div class="tile" data-src="image015.gif" data-label="Torsioni seduto ai cavi" data-search="torsioni seduto ai cavi image015.gif" title="Torsioni seduto ai cavi (image015.gif)"><img src="image015.gif" alt="Torsioni seduto ai cavi" loading="lazy"><div class="cap">Torsioni seduto ai cavi</div></div>
+    <div class="tile" data-src="image016.gif" data-label="Torsioni seduto ai cavi (B)" data-search="torsioni seduto ai cavi (b) image016.gif" title="Torsioni seduto ai cavi (B) (image016.gif)"><img src="image016.gif" alt="Torsioni seduto ai cavi (B)" loading="lazy"><div class="cap">Torsioni seduto ai cavi (B)</div></div>
+    <div class="tile" data-src="image017.gif" data-label="Flessioni laterali ai cavi" data-search="flessioni laterali ai cavi image017.gif" title="Flessioni laterali ai cavi (image017.gif)"><img src="image017.gif" alt="Flessioni laterali ai cavi" loading="lazy"><div class="cap">Flessioni laterali ai cavi</div></div>
+    <div class="tile" data-src="image018.gif" data-label="Crunch con torsione in piedi ai cavi" data-search="crunch con torsione in piedi ai cavi image018.gif" title="Crunch con torsione in piedi ai cavi (image018.gif)"><img src="image018.gif" alt="Crunch con torsione in piedi ai cavi" loading="lazy"><div class="cap">Crunch con torsione in piedi ai cavi</div></div>
+    <div class="tile" data-src="image019.gif" data-label="Torsioni del busto ai cavi" data-search="torsioni del busto ai cavi image019.gif" title="Torsioni del busto ai cavi (image019.gif)"><img src="image019.gif" alt="Torsioni del busto ai cavi" loading="lazy"><div class="cap">Torsioni del busto ai cavi</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Torsioni ai cavi (alto verso basso)" data-search="torsioni ai cavi (alto verso basso) image020.gif" title="Torsioni ai cavi (alto verso basso) (image020.gif)"><img src="image020.gif" alt="Torsioni ai cavi (alto verso basso)" loading="lazy"><div class="cap">Torsioni ai cavi (alto verso basso)</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Flessioni laterali su panca 45 (Manubrio)" data-search="flessioni laterali su panca 45 (manubrio) image021.gif" title="Flessioni laterali su panca 45 (Manubrio) (image021.gif)"><img src="image021.gif" alt="Flessioni laterali su panca 45 (Manubrio)" loading="lazy"><div class="cap">Flessioni laterali su panca 45 (Manubrio)</div></div>
+    <div class="tile" data-src="image022.gif" data-label="Flessioni laterali con manubrio" data-search="flessioni laterali con manubrio image022.gif" title="Flessioni laterali con manubrio (image022.gif)"><img src="image022.gif" alt="Flessioni laterali con manubrio" loading="lazy"><div class="cap">Flessioni laterali con manubrio</div></div>
+    <div class="tile" data-src="image023.gif" data-label="Torsioni da sdraiato con palla" data-search="torsioni da sdraiato con palla image023.gif" title="Torsioni da sdraiato con palla (image023.gif)"><img src="image023.gif" alt="Torsioni da sdraiato con palla" loading="lazy"><div class="cap">Torsioni da sdraiato con palla</div></div>
+    <div class="tile" data-src="image024.gif" data-label="Flessioni laterali con palla" data-search="flessioni laterali con palla image024.gif" title="Flessioni laterali con palla (image024.gif)"><img src="image024.gif" alt="Flessioni laterali con palla" loading="lazy"><div class="cap">Flessioni laterali con palla</div></div>
+    <div class="tile" data-src="image025.gif" data-label="Torsioni in ginocchio alla macchina" data-search="torsioni in ginocchio alla macchina image025.gif" title="Torsioni in ginocchio alla macchina (image025.gif)"><img src="image025.gif" alt="Torsioni in ginocchio alla macchina" loading="lazy"><div class="cap">Torsioni in ginocchio alla macchina</div></div>
+    <div class="tile" data-src="image026.gif" data-label="Torsioni da sdraiato alla macchina" data-search="torsioni da sdraiato alla macchina image026.gif" title="Torsioni da sdraiato alla macchina (image026.gif)"><img src="image026.gif" alt="Torsioni da sdraiato alla macchina" loading="lazy"><div class="cap">Torsioni da sdraiato alla macchina</div></div>
+    <div class="tile" data-src="image027.gif" data-label="Crunch laterale seduto alla macchina" data-search="crunch laterale seduto alla macchina image027.gif" title="Crunch laterale seduto alla macchina (image027.gif)"><img src="image027.gif" alt="Crunch laterale seduto alla macchina" loading="lazy"><div class="cap">Crunch laterale seduto alla macchina</div></div>
+    <div class="tile" data-src="image028.gif" data-label="Crunch torsione seduto alla macchina" data-search="crunch torsione seduto alla macchina image028.gif" title="Crunch torsione seduto alla macchina (image028.gif)"><img src="image028.gif" alt="Crunch torsione seduto alla macchina" loading="lazy"><div class="cap">Crunch torsione seduto alla macchina</div></div>
+    <div class="tile" data-src="image029.gif" data-label="Flessioni laterali alla macchina" data-search="flessioni laterali alla macchina image029.gif" title="Flessioni laterali alla macchina (image029.gif)"><img src="image029.gif" alt="Flessioni laterali alla macchina" loading="lazy"><div class="cap">Flessioni laterali alla macchina</div></div>
+    <div class="tile" data-src="image030.gif" data-label="Crunch laterale alla macchina" data-search="crunch laterale alla macchina image030.gif" title="Crunch laterale alla macchina (image030.gif)"><img src="image030.gif" alt="Crunch laterale alla macchina" loading="lazy"><div class="cap">Crunch laterale alla macchina</div></div>
+    <div class="tile" data-src="image031.gif" data-label="Flessioni laterali al Multipower" data-search="flessioni laterali al multipower image031.gif" title="Flessioni laterali al Multipower (image031.gif)"><img src="image031.gif" alt="Flessioni laterali al Multipower" loading="lazy"><div class="cap">Flessioni laterali al Multipower</div></div>
+    <div class="tile" data-src="image032.gif" data-label="Flessioni laterali in piedi alla macchina" data-search="flessioni laterali in piedi alla macchina image032.gif" title="Flessioni laterali in piedi alla macchina (image032.gif)"><img src="image032.gif" alt="Flessioni laterali in piedi alla macchina" loading="lazy"><div class="cap">Flessioni laterali in piedi alla macchina</div></div>
+    <div class="tile" data-src="image033.gif" data-label="Crunch torsione in piedi alla macchina" data-search="crunch torsione in piedi alla macchina image033.gif" title="Crunch torsione in piedi alla macchina (image033.gif)"><img src="image033.gif" alt="Crunch torsione in piedi alla macchina" loading="lazy"><div class="cap">Crunch torsione in piedi alla macchina</div></div>
+    <div class="tile" data-src="image034.gif" data-label="Torsioni alla macchina (Leverage)" data-search="torsioni alla macchina (leverage) image034.gif" title="Torsioni alla macchina (Leverage) (image034.gif)"><img src="image034.gif" alt="Torsioni alla macchina (Leverage)" loading="lazy"><div class="cap">Torsioni alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image035.gif" data-label="Torsioni alla macchina (Leverage C)" data-search="torsioni alla macchina (leverage c) image035.gif" title="Torsioni alla macchina (Leverage C) (image035.gif)"><img src="image035.gif" alt="Torsioni alla macchina (Leverage C)" loading="lazy"><div class="cap">Torsioni alla macchina (Leverage C)</div></div>
+    <div class="tile" data-src="image036.gif" data-label="Torsioni alla macchina (Senza maniglie)" data-search="torsioni alla macchina (senza maniglie) image036.gif" title="Torsioni alla macchina (Senza maniglie) (image036.gif)"><img src="image036.gif" alt="Torsioni alla macchina (Senza maniglie)" loading="lazy"><div class="cap">Torsioni alla macchina (Senza maniglie)</div></div>
+    <div class="tile" data-src="image037.gif" data-label="Torsioni busto fermo alla macchina" data-search="torsioni busto fermo alla macchina image037.gif" title="Torsioni busto fermo alla macchina (image037.gif)"><img src="image037.gif" alt="Torsioni busto fermo alla macchina" loading="lazy"><div class="cap">Torsioni busto fermo alla macchina</div></div>
+    <div class="tile" data-src="image038.gif" data-label="Sollevamento laterale bacino su AbCoaster" data-search="sollevamento laterale bacino su abcoaster image038.gif" title="Sollevamento laterale bacino su AbCoaster (image038.gif)"><img src="image038.gif" alt="Sollevamento laterale bacino su AbCoaster" loading="lazy"><div class="cap">Sollevamento laterale bacino su AbCoaster</div></div>
+    <div class="tile" data-src="image039.gif" data-label="Flessioni laterali zavorrate su panca 45" data-search="flessioni laterali zavorrate su panca 45 image039.gif" title="Flessioni laterali zavorrate su panca 45 (image039.gif)"><img src="image039.gif" alt="Flessioni laterali zavorrate su panca 45" loading="lazy"><div class="cap">Flessioni laterali zavorrate su panca 45</div></div>
+    <div class="tile" data-src="image040.gif" data-label="Flessioni laterali zavorrate su panca 45 (2)" data-search="flessioni laterali zavorrate su panca 45 (2) image040.gif" title="Flessioni laterali zavorrate su panca 45 (2) (image040.gif)"><img src="image040.gif" alt="Flessioni laterali zavorrate su panca 45 (2)" loading="lazy"><div class="cap">Flessioni laterali zavorrate su panca 45 (2)</div></div>
+    <div class="tile" data-src="image041.gif" data-label="Crunch con torsione su inclinata zavorrato" data-search="crunch con torsione su inclinata zavorrato image041.gif" title="Crunch con torsione su inclinata zavorrato (image041.gif)"><img src="image041.gif" alt="Crunch con torsione su inclinata zavorrato" loading="lazy"><div class="cap">Crunch con torsione su inclinata zavorrato</div></div>
+    <div class="tile" data-src="image042.gif" data-label="Sit-up con torsione su inclinata zavorrato" data-search="sit-up con torsione su inclinata zavorrato image042.gif" title="Sit-up con torsione su inclinata zavorrato (image042.gif)"><img src="image042.gif" alt="Sit-up con torsione su inclinata zavorrato" loading="lazy"><div class="cap">Sit-up con torsione su inclinata zavorrato</div></div>
+    <div class="tile" data-src="image043.gif" data-label="Torsioni da sdraiato gambe piegate zavorrate" data-search="torsioni da sdraiato gambe piegate zavorrate image043.gif" title="Torsioni da sdraiato gambe piegate zavorrate (image043.gif)"><img src="image043.gif" alt="Torsioni da sdraiato gambe piegate zavorrate" loading="lazy"><div class="cap">Torsioni da sdraiato gambe piegate zavorrate</div></div>
+    <div class="tile" data-src="image044.gif" data-label="Flessioni laterali su palla zavorrate" data-search="flessioni laterali su palla zavorrate image044.gif" title="Flessioni laterali su palla zavorrate (image044.gif)"><img src="image044.gif" alt="Flessioni laterali su palla zavorrate" loading="lazy"><div class="cap">Flessioni laterali su palla zavorrate</div></div>
+    <div class="tile" data-src="image045.gif" data-label="Crunch laterale zavorrato" data-search="crunch laterale zavorrato image045.gif" title="Crunch laterale zavorrato (image045.gif)"><img src="image045.gif" alt="Crunch laterale zavorrato" loading="lazy"><div class="cap">Crunch laterale zavorrato</div></div>
+    <div class="tile" data-src="image046.gif" data-label="Crunch con torsione zavorrato" data-search="crunch con torsione zavorrato image046.gif" title="Crunch con torsione zavorrato (image046.gif)"><img src="image046.gif" alt="Crunch con torsione zavorrato" loading="lazy"><div class="cap">Crunch con torsione zavorrato</div></div>
+    <div class="tile" data-src="image047.gif" data-label="Crunch con torsione su palla zavorrato" data-search="crunch con torsione su palla zavorrato image047.gif" title="Crunch con torsione su palla zavorrato (image047.gif)"><img src="image047.gif" alt="Crunch con torsione su palla zavorrato" loading="lazy"><div class="cap">Crunch con torsione su palla zavorrato</div></div>
+    <div class="tile" data-src="image048.gif" data-label="Sit-up con torsione su inclinata zavorrato" data-search="sit-up con torsione su inclinata zavorrato image048.gif" title="Sit-up con torsione su inclinata zavorrato (image048.gif)"><img src="image048.gif" alt="Sit-up con torsione su inclinata zavorrato" loading="lazy"><div class="cap">Sit-up con torsione su inclinata zavorrato</div></div>
+    <div class="tile" data-src="image049.gif" data-label="Sit-up con torsione zavorrato" data-search="sit-up con torsione zavorrato image049.gif" title="Sit-up con torsione zavorrato (image049.gif)"><img src="image049.gif" alt="Sit-up con torsione zavorrato" loading="lazy"><div class="cap">Sit-up con torsione zavorrato</div></div>
+    <div class="tile" data-src="image050.gif" data-label="Sit-up con torsione assistito" data-search="sit-up con torsione assistito image050.gif" title="Sit-up con torsione assistito (image050.gif)"><img src="image050.gif" alt="Sit-up con torsione assistito" loading="lazy"><div class="cap">Sit-up con torsione assistito</div></div>
+    <div class="tile" data-src="image051.gif" data-label="Sit-up con torsione incrociato zavorrato" data-search="sit-up con torsione incrociato zavorrato image051.gif" title="Sit-up con torsione incrociato zavorrato (image051.gif)"><img src="image051.gif" alt="Sit-up con torsione incrociato zavorrato" loading="lazy"><div class="cap">Sit-up con torsione incrociato zavorrato</div></div>
+    <div class="tile" data-src="image052.gif" data-label="Plank laterale inclinato" data-search="plank laterale inclinato image052.gif" title="Plank laterale inclinato (image052.gif)"><img src="image052.gif" alt="Plank laterale inclinato" loading="lazy"><div class="cap">Plank laterale inclinato</div></div>
+    <div class="tile" data-src="image053.gif" data-label="Plank laterale ginocchia piegate" data-search="plank laterale ginocchia piegate image053.gif" title="Plank laterale ginocchia piegate (image053.gif)"><img src="image053.gif" alt="Plank laterale ginocchia piegate" loading="lazy"><div class="cap">Plank laterale ginocchia piegate</div></div>
+    <div class="tile" data-src="image054.gif" data-label="Plank su palla con torsione" data-search="plank su palla con torsione image054.gif" title="Plank su palla con torsione (image054.gif)"><img src="image054.gif" alt="Plank su palla con torsione" loading="lazy"><div class="cap">Plank su palla con torsione</div></div>
+    <div class="tile" data-src="ncmJrV.gif" data-label="Torsioni del busto con bastone" data-search="torsioni del busto con bastone ncmjrv.gif" title="Torsioni del busto con bastone (ncmJrV.gif)"><img src="ncmJrV.gif" alt="Torsioni del busto con bastone" loading="lazy"><div class="cap">Torsioni del busto con bastone</div></div>
+    <div class="tile" data-src="ObliquesBench.gif" data-label="Obliqui su panca specifica" data-search="obliqui su panca specifica obliquesbench.gif" title="Obliqui su panca specifica (ObliquesBench.gif)"><img src="ObliquesBench.gif" alt="Obliqui su panca specifica" loading="lazy"><div class="cap">Obliqui su panca specifica</div></div>
+    <div class="tile" data-src="obliquigamba.gif" data-label="Crunch obliqui gamba accavallata" data-search="crunch obliqui gamba accavallata obliquigamba.gif" title="Crunch obliqui gamba accavallata (obliquigamba.gif)"><img src="obliquigamba.gif" alt="Crunch obliqui gamba accavallata" loading="lazy"><div class="cap">Crunch obliqui gamba accavallata</div></div>
+    <div class="tile" data-src="ObliquiSuPanca.gif" data-label="Obliqui su panca" data-search="obliqui su panca obliquisupanca.gif" title="Obliqui su panca (ObliquiSuPanca.gif)"><img src="ObliquiSuPanca.gif" alt="Obliqui su panca" loading="lazy"><div class="cap">Obliqui su panca</div></div>
+    <div class="tile" data-src="PlankLat.png" data-label="Plank Lat" data-search="plank lat planklat.png" title="Plank Lat (PlankLat.png)"><img src="PlankLat.png" alt="Plank Lat" loading="lazy"><div class="cap">Plank Lat</div></div>
+    <div class="tile" data-src="PlankTorsione.gif" data-label="Plank con torsione" data-search="plank con torsione planktorsione.gif" title="Plank con torsione (PlankTorsione.gif)"><img src="PlankTorsione.gif" alt="Plank con torsione" loading="lazy"><div class="cap">Plank con torsione</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
-
-
