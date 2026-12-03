@@ -4,72 +4,202 @@
   <meta charset="UTF-8">
   <title>Femorali</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="image001.gif" alt="WTGluteHamRaise.gif">
-    <img src="image002.gif" alt="WTHamRaise.gif">
-    <img src="image003.gif" alt="WtHipExtension.gif">
-    <img src="image004.gif" alt="WTHipExtension2.gif">
-    <img src="image005.gif" alt="AsHamstringRaise.gif">
-    <img src="image006.gif" alt="BBGluteHamRaise.gif">
-    <img src="image007.gif" alt="BBGoodMorning.gif">
-    <img src="image008.gif" alt="BBHamRaise.gif">
-    <img src="image009.gif" alt="BBHipExtension.gif">
-    <img src="image010.gif" alt="BBHipExtention.gif">
-    <img src="image011.gif" alt="BBStraightBackStraightLegDeadlift.gif">
-    <img src="image012.gif" alt="BBStraightLegDeadlift.gif">
-    <img src="image013.gif" alt="BWBallLegCurl.gif">
-    <img src="image014.gif" alt="BWGluteHamRaiseHandsHead.gif">
-    <img src="image015.gif" alt="BWGluteHamRaiseHandsHip.gif">
-    <img src="image016.gif" alt="BWWheelLegCurl.gif">
-    <img src="image017.gif" alt="CBBentOverLegCurl.gif">
-    <img src="image018.gif" alt="CBLyingLegCurl.gif">
-    <img src="image019.gif" alt="CBStandingLegCurl.gif">
-    <img src="image020.gif" alt="CBStraightBackStraightLegDeadlift.gif">
-    <img src="image021.gif" alt="CBStraightLegDeadlift.gif">
-    <img src="image022.gif" alt="DBStraightBackStraightLegDeadlift.gif">
-    <img src="image023.gif" alt="DBStraightLegDeadlift.gif">
-    <img src="image024.gif" alt="LVAlternatingBentoverLegCurl.gif">
-    <img src="image025.gif" alt="LVAlternatingLegCurl.gif">
-    <img src="image026.gif" alt="LVAlternatingLyingLegCurlH.gif">
-    <img src="image027.gif" alt="LVAlternatingStandingLegCurl.gif">
-    <img src="image028.gif" alt="LVBentOverLegCurl.gif">
-    <img src="image029.gif" alt="LVKneelingLegCurl.gif">
-    <img src="image030.gif" alt="LVKneelingLegCurlH.gif">
-    <img src="image031.gif" alt="LVLyingLegCurl.gif">
-    <img src="image032.gif" alt="LVLyingLegCurlH.gif">
-    <img src="image033.gif" alt="LVSeatedLegCurl.gif">
-    <img src="image034.gif" alt="LVSeatedLegCurlBM.gif">
-    <img src="image035.gif" alt="LVSeatedLegCurlH.gif">
-    <img src="image036.gif" alt="LVSingleLegSeatedLegCurlH.gif">
-    <img src="image037.gif" alt="LVStandingLegCurl.gif">
-    <img src="image038.gif" alt="LVStandingLegCurlHipMach.gif">
-    <img src="image039.gif" alt="LVStandingLegCurlonExt.gif">
-    <img src="image040.gif" alt="LVStraightBackStraightLegDeadlift.gif">
-    <img src="image041.gif" alt="LVStraightLegDeadlift.gif">
-    <img src="image042.gif" alt="LVStraightLegLyingHipExtension.gif">
-    <img src="image043.gif" alt="SMGoodmorning.gif">
-    <img src="image044.gif" alt="SMStraightLegDeadlift.gif">
-    <img src="image045.gif" alt="SMStrtBackStrtLegDeadlift.gif">
-    <img src="image046.gif" alt="STLegCurl.gif">
-    <img src="image047.gif" alt="TBStraightLegDeadlift.gif">
-    <img src="image048.gif" alt="TBStrtBackStrtLegDeadlift.gif">
-    <img src="image049.gif" alt="image049.gif">
-    <img src="Good-morning.gif" alt="Good-morning.gif">
-    <img src="Hamstring-curl-gif.gif" alt="Hamstring-curl-gif.gif">
-    <img src="STHangingLegCurl.gif" alt="STHangingLegCurl.gif">
-    <img src="2aayP4.gif" alt="2aayP4.gif">
-    <img src="AltruisticBothAmericantoad-size_restricted.gif" alt="AltruisticBothAmericantoad-size_restricted.gif">
-    <img src="LegCurlSuLegExtension.gif" alt="LegCurlSuLegExtension.gif">
-    <img src="RumeniHex.gif" alt="RumeniHex.gif">
-    <img src="LegCurlBustoAvanti.gif" alt="LegCurlBustoAvanti.gif">
-	<img src="IperestensioniFemorali.gif" alt="IperestensioniFemorali.gif">
-	
-  <img src="C:\Repos\Esercizi\Femorali\StacchiRumeniBilancRialzi.gif" alt=""></div>
+  <div class="topbar">
+    <span class="sector-title">Femorali</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">61 / 61</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
+  </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Femorali/">
+    <div class="tile" data-src="2aayP4.gif" data-label="2aayP4.gif" data-search="2aayp4.gif 2aayp4.gif" title="2aayP4.gif"><img src="2aayP4.gif" alt="2aayP4.gif" loading="lazy"><div class="cap">2aayP4.gif</div></div>
+    <div class="tile" data-src="AltruisticBothAmericantoad-size_restricted.gif" data-label="AltruisticBothAmericantoad-size_restricted.gif" data-search="altruisticbothamericantoad-size_restricted.gif altruisticbothamericantoad-size_restricted.gif" title="AltruisticBothAmericantoad-size_restricted.gif"><img src="AltruisticBothAmericantoad-size_restricted.gif" alt="AltruisticBothAmericantoad-size_restricted.gif" loading="lazy"><div class="cap">AltruisticBothAmericantoad-size_restricted.gif</div></div>
+    <div class="tile" data-src="Busdl-.gif" data-label="Busdl" data-search="busdl busdl-.gif" title="Busdl (Busdl-.gif)"><img src="Busdl-.gif" alt="Busdl" loading="lazy"><div class="cap">Busdl</div></div>
+    <div class="tile" data-src="Busdl2.gif" data-label="Busdl2" data-search="busdl2 busdl2.gif" title="Busdl2 (Busdl2.gif)"><img src="Busdl2.gif" alt="Busdl2" loading="lazy"><div class="cap">Busdl2</div></div>
+    <div class="tile" data-src="Good-morning.gif" data-label="Good-morning.gif" data-search="good-morning.gif good-morning.gif" title="Good-morning.gif"><img src="Good-morning.gif" alt="Good-morning.gif" loading="lazy"><div class="cap">Good-morning.gif</div></div>
+    <div class="tile" data-src="Hamstring-curl-gif.gif" data-label="Hamstring-curl-gif.gif" data-search="hamstring-curl-gif.gif hamstring-curl-gif.gif" title="Hamstring-curl-gif.gif"><img src="Hamstring-curl-gif.gif" alt="Hamstring-curl-gif.gif" loading="lazy"><div class="cap">Hamstring-curl-gif.gif</div></div>
+    <div class="tile" data-src="image001.gif" data-label="WTGluteHamRaise.gif" data-search="wtglutehamraise.gif image001.gif" title="WTGluteHamRaise.gif (image001.gif)"><img src="image001.gif" alt="WTGluteHamRaise.gif" loading="lazy"><div class="cap">WTGluteHamRaise.gif</div></div>
+    <div class="tile" data-src="image002.gif" data-label="WTHamRaise.gif" data-search="wthamraise.gif image002.gif" title="WTHamRaise.gif (image002.gif)"><img src="image002.gif" alt="WTHamRaise.gif" loading="lazy"><div class="cap">WTHamRaise.gif</div></div>
+    <div class="tile" data-src="image003.gif" data-label="WtHipExtension.gif" data-search="wthipextension.gif image003.gif" title="WtHipExtension.gif (image003.gif)"><img src="image003.gif" alt="WtHipExtension.gif" loading="lazy"><div class="cap">WtHipExtension.gif</div></div>
+    <div class="tile" data-src="image004.gif" data-label="WTHipExtension2.gif" data-search="wthipextension2.gif image004.gif" title="WTHipExtension2.gif (image004.gif)"><img src="image004.gif" alt="WTHipExtension2.gif" loading="lazy"><div class="cap">WTHipExtension2.gif</div></div>
+    <div class="tile" data-src="image005.gif" data-label="AsHamstringRaise.gif" data-search="ashamstringraise.gif image005.gif" title="AsHamstringRaise.gif (image005.gif)"><img src="image005.gif" alt="AsHamstringRaise.gif" loading="lazy"><div class="cap">AsHamstringRaise.gif</div></div>
+    <div class="tile" data-src="image006.gif" data-label="BBGluteHamRaise.gif" data-search="bbglutehamraise.gif image006.gif" title="BBGluteHamRaise.gif (image006.gif)"><img src="image006.gif" alt="BBGluteHamRaise.gif" loading="lazy"><div class="cap">BBGluteHamRaise.gif</div></div>
+    <div class="tile" data-src="image007.gif" data-label="BBGoodMorning.gif" data-search="bbgoodmorning.gif image007.gif" title="BBGoodMorning.gif (image007.gif)"><img src="image007.gif" alt="BBGoodMorning.gif" loading="lazy"><div class="cap">BBGoodMorning.gif</div></div>
+    <div class="tile" data-src="image008.gif" data-label="BBHamRaise.gif" data-search="bbhamraise.gif image008.gif" title="BBHamRaise.gif (image008.gif)"><img src="image008.gif" alt="BBHamRaise.gif" loading="lazy"><div class="cap">BBHamRaise.gif</div></div>
+    <div class="tile" data-src="image009.gif" data-label="BBHipExtension.gif" data-search="bbhipextension.gif image009.gif" title="BBHipExtension.gif (image009.gif)"><img src="image009.gif" alt="BBHipExtension.gif" loading="lazy"><div class="cap">BBHipExtension.gif</div></div>
+    <div class="tile" data-src="image010.gif" data-label="BBHipExtention.gif" data-search="bbhipextention.gif image010.gif" title="BBHipExtention.gif (image010.gif)"><img src="image010.gif" alt="BBHipExtention.gif" loading="lazy"><div class="cap">BBHipExtention.gif</div></div>
+    <div class="tile" data-src="image011.gif" data-label="BBStraightBackStraightLegDeadlift.gif" data-search="bbstraightbackstraightlegdeadlift.gif image011.gif" title="BBStraightBackStraightLegDeadlift.gif (image011.gif)"><img src="image011.gif" alt="BBStraightBackStraightLegDeadlift.gif" loading="lazy"><div class="cap">BBStraightBackStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image012.gif" data-label="BBStraightLegDeadlift.gif" data-search="bbstraightlegdeadlift.gif image012.gif" title="BBStraightLegDeadlift.gif (image012.gif)"><img src="image012.gif" alt="BBStraightLegDeadlift.gif" loading="lazy"><div class="cap">BBStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image013.gif" data-label="BWBallLegCurl.gif" data-search="bwballlegcurl.gif image013.gif" title="BWBallLegCurl.gif (image013.gif)"><img src="image013.gif" alt="BWBallLegCurl.gif" loading="lazy"><div class="cap">BWBallLegCurl.gif</div></div>
+    <div class="tile" data-src="image014.gif" data-label="BWGluteHamRaiseHandsHead.gif" data-search="bwglutehamraisehandshead.gif image014.gif" title="BWGluteHamRaiseHandsHead.gif (image014.gif)"><img src="image014.gif" alt="BWGluteHamRaiseHandsHead.gif" loading="lazy"><div class="cap">BWGluteHamRaiseHandsHead.gif</div></div>
+    <div class="tile" data-src="image015.gif" data-label="BWGluteHamRaiseHandsHip.gif" data-search="bwglutehamraisehandship.gif image015.gif" title="BWGluteHamRaiseHandsHip.gif (image015.gif)"><img src="image015.gif" alt="BWGluteHamRaiseHandsHip.gif" loading="lazy"><div class="cap">BWGluteHamRaiseHandsHip.gif</div></div>
+    <div class="tile" data-src="image016.gif" data-label="BWWheelLegCurl.gif" data-search="bwwheellegcurl.gif image016.gif" title="BWWheelLegCurl.gif (image016.gif)"><img src="image016.gif" alt="BWWheelLegCurl.gif" loading="lazy"><div class="cap">BWWheelLegCurl.gif</div></div>
+    <div class="tile" data-src="image017.gif" data-label="CBBentOverLegCurl.gif" data-search="cbbentoverlegcurl.gif image017.gif" title="CBBentOverLegCurl.gif (image017.gif)"><img src="image017.gif" alt="CBBentOverLegCurl.gif" loading="lazy"><div class="cap">CBBentOverLegCurl.gif</div></div>
+    <div class="tile" data-src="image018.gif" data-label="CBLyingLegCurl.gif" data-search="cblyinglegcurl.gif image018.gif" title="CBLyingLegCurl.gif (image018.gif)"><img src="image018.gif" alt="CBLyingLegCurl.gif" loading="lazy"><div class="cap">CBLyingLegCurl.gif</div></div>
+    <div class="tile" data-src="image019.gif" data-label="CBStandingLegCurl.gif" data-search="cbstandinglegcurl.gif image019.gif" title="CBStandingLegCurl.gif (image019.gif)"><img src="image019.gif" alt="CBStandingLegCurl.gif" loading="lazy"><div class="cap">CBStandingLegCurl.gif</div></div>
+    <div class="tile" data-src="image020.gif" data-label="CBStraightBackStraightLegDeadlift.gif" data-search="cbstraightbackstraightlegdeadlift.gif image020.gif" title="CBStraightBackStraightLegDeadlift.gif (image020.gif)"><img src="image020.gif" alt="CBStraightBackStraightLegDeadlift.gif" loading="lazy"><div class="cap">CBStraightBackStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image021.gif" data-label="CBStraightLegDeadlift.gif" data-search="cbstraightlegdeadlift.gif image021.gif" title="CBStraightLegDeadlift.gif (image021.gif)"><img src="image021.gif" alt="CBStraightLegDeadlift.gif" loading="lazy"><div class="cap">CBStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image022.gif" data-label="DBStraightBackStraightLegDeadlift.gif" data-search="dbstraightbackstraightlegdeadlift.gif image022.gif" title="DBStraightBackStraightLegDeadlift.gif (image022.gif)"><img src="image022.gif" alt="DBStraightBackStraightLegDeadlift.gif" loading="lazy"><div class="cap">DBStraightBackStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image023.gif" data-label="DBStraightLegDeadlift.gif" data-search="dbstraightlegdeadlift.gif image023.gif" title="DBStraightLegDeadlift.gif (image023.gif)"><img src="image023.gif" alt="DBStraightLegDeadlift.gif" loading="lazy"><div class="cap">DBStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image024.gif" data-label="LVAlternatingBentoverLegCurl.gif" data-search="lvalternatingbentoverlegcurl.gif image024.gif" title="LVAlternatingBentoverLegCurl.gif (image024.gif)"><img src="image024.gif" alt="LVAlternatingBentoverLegCurl.gif" loading="lazy"><div class="cap">LVAlternatingBentoverLegCurl.gif</div></div>
+    <div class="tile" data-src="image025.gif" data-label="LVAlternatingLegCurl.gif" data-search="lvalternatinglegcurl.gif image025.gif" title="LVAlternatingLegCurl.gif (image025.gif)"><img src="image025.gif" alt="LVAlternatingLegCurl.gif" loading="lazy"><div class="cap">LVAlternatingLegCurl.gif</div></div>
+    <div class="tile" data-src="image026.gif" data-label="LVAlternatingLyingLegCurlH.gif" data-search="lvalternatinglyinglegcurlh.gif image026.gif" title="LVAlternatingLyingLegCurlH.gif (image026.gif)"><img src="image026.gif" alt="LVAlternatingLyingLegCurlH.gif" loading="lazy"><div class="cap">LVAlternatingLyingLegCurlH.gif</div></div>
+    <div class="tile" data-src="image027.gif" data-label="LVAlternatingStandingLegCurl.gif" data-search="lvalternatingstandinglegcurl.gif image027.gif" title="LVAlternatingStandingLegCurl.gif (image027.gif)"><img src="image027.gif" alt="LVAlternatingStandingLegCurl.gif" loading="lazy"><div class="cap">LVAlternatingStandingLegCurl.gif</div></div>
+    <div class="tile" data-src="image028.gif" data-label="LVBentOverLegCurl.gif" data-search="lvbentoverlegcurl.gif image028.gif" title="LVBentOverLegCurl.gif (image028.gif)"><img src="image028.gif" alt="LVBentOverLegCurl.gif" loading="lazy"><div class="cap">LVBentOverLegCurl.gif</div></div>
+    <div class="tile" data-src="image029.gif" data-label="LVKneelingLegCurl.gif" data-search="lvkneelinglegcurl.gif image029.gif" title="LVKneelingLegCurl.gif (image029.gif)"><img src="image029.gif" alt="LVKneelingLegCurl.gif" loading="lazy"><div class="cap">LVKneelingLegCurl.gif</div></div>
+    <div class="tile" data-src="image030.gif" data-label="LVKneelingLegCurlH.gif" data-search="lvkneelinglegcurlh.gif image030.gif" title="LVKneelingLegCurlH.gif (image030.gif)"><img src="image030.gif" alt="LVKneelingLegCurlH.gif" loading="lazy"><div class="cap">LVKneelingLegCurlH.gif</div></div>
+    <div class="tile" data-src="image031.gif" data-label="LVLyingLegCurl.gif" data-search="lvlyinglegcurl.gif image031.gif" title="LVLyingLegCurl.gif (image031.gif)"><img src="image031.gif" alt="LVLyingLegCurl.gif" loading="lazy"><div class="cap">LVLyingLegCurl.gif</div></div>
+    <div class="tile" data-src="image032.gif" data-label="LVLyingLegCurlH.gif" data-search="lvlyinglegcurlh.gif image032.gif" title="LVLyingLegCurlH.gif (image032.gif)"><img src="image032.gif" alt="LVLyingLegCurlH.gif" loading="lazy"><div class="cap">LVLyingLegCurlH.gif</div></div>
+    <div class="tile" data-src="image033.gif" data-label="LVSeatedLegCurl.gif" data-search="lvseatedlegcurl.gif image033.gif" title="LVSeatedLegCurl.gif (image033.gif)"><img src="image033.gif" alt="LVSeatedLegCurl.gif" loading="lazy"><div class="cap">LVSeatedLegCurl.gif</div></div>
+    <div class="tile" data-src="image034.gif" data-label="LVSeatedLegCurlBM.gif" data-search="lvseatedlegcurlbm.gif image034.gif" title="LVSeatedLegCurlBM.gif (image034.gif)"><img src="image034.gif" alt="LVSeatedLegCurlBM.gif" loading="lazy"><div class="cap">LVSeatedLegCurlBM.gif</div></div>
+    <div class="tile" data-src="image035.gif" data-label="LVSeatedLegCurlH.gif" data-search="lvseatedlegcurlh.gif image035.gif" title="LVSeatedLegCurlH.gif (image035.gif)"><img src="image035.gif" alt="LVSeatedLegCurlH.gif" loading="lazy"><div class="cap">LVSeatedLegCurlH.gif</div></div>
+    <div class="tile" data-src="image036.gif" data-label="LVSingleLegSeatedLegCurlH.gif" data-search="lvsinglelegseatedlegcurlh.gif image036.gif" title="LVSingleLegSeatedLegCurlH.gif (image036.gif)"><img src="image036.gif" alt="LVSingleLegSeatedLegCurlH.gif" loading="lazy"><div class="cap">LVSingleLegSeatedLegCurlH.gif</div></div>
+    <div class="tile" data-src="image037.gif" data-label="LVStandingLegCurl.gif" data-search="lvstandinglegcurl.gif image037.gif" title="LVStandingLegCurl.gif (image037.gif)"><img src="image037.gif" alt="LVStandingLegCurl.gif" loading="lazy"><div class="cap">LVStandingLegCurl.gif</div></div>
+    <div class="tile" data-src="image038.gif" data-label="LVStandingLegCurlHipMach.gif" data-search="lvstandinglegcurlhipmach.gif image038.gif" title="LVStandingLegCurlHipMach.gif (image038.gif)"><img src="image038.gif" alt="LVStandingLegCurlHipMach.gif" loading="lazy"><div class="cap">LVStandingLegCurlHipMach.gif</div></div>
+    <div class="tile" data-src="image039.gif" data-label="LVStandingLegCurlonExt.gif" data-search="lvstandinglegcurlonext.gif image039.gif" title="LVStandingLegCurlonExt.gif (image039.gif)"><img src="image039.gif" alt="LVStandingLegCurlonExt.gif" loading="lazy"><div class="cap">LVStandingLegCurlonExt.gif</div></div>
+    <div class="tile" data-src="image040.gif" data-label="LVStraightBackStraightLegDeadlift.gif" data-search="lvstraightbackstraightlegdeadlift.gif image040.gif" title="LVStraightBackStraightLegDeadlift.gif (image040.gif)"><img src="image040.gif" alt="LVStraightBackStraightLegDeadlift.gif" loading="lazy"><div class="cap">LVStraightBackStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image041.gif" data-label="LVStraightLegDeadlift.gif" data-search="lvstraightlegdeadlift.gif image041.gif" title="LVStraightLegDeadlift.gif (image041.gif)"><img src="image041.gif" alt="LVStraightLegDeadlift.gif" loading="lazy"><div class="cap">LVStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image042.gif" data-label="LVStraightLegLyingHipExtension.gif" data-search="lvstraightleglyinghipextension.gif image042.gif" title="LVStraightLegLyingHipExtension.gif (image042.gif)"><img src="image042.gif" alt="LVStraightLegLyingHipExtension.gif" loading="lazy"><div class="cap">LVStraightLegLyingHipExtension.gif</div></div>
+    <div class="tile" data-src="image043.gif" data-label="SMGoodmorning.gif" data-search="smgoodmorning.gif image043.gif" title="SMGoodmorning.gif (image043.gif)"><img src="image043.gif" alt="SMGoodmorning.gif" loading="lazy"><div class="cap">SMGoodmorning.gif</div></div>
+    <div class="tile" data-src="image044.gif" data-label="SMStraightLegDeadlift.gif" data-search="smstraightlegdeadlift.gif image044.gif" title="SMStraightLegDeadlift.gif (image044.gif)"><img src="image044.gif" alt="SMStraightLegDeadlift.gif" loading="lazy"><div class="cap">SMStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image045.gif" data-label="SMStrtBackStrtLegDeadlift.gif" data-search="smstrtbackstrtlegdeadlift.gif image045.gif" title="SMStrtBackStrtLegDeadlift.gif (image045.gif)"><img src="image045.gif" alt="SMStrtBackStrtLegDeadlift.gif" loading="lazy"><div class="cap">SMStrtBackStrtLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image046.gif" data-label="STLegCurl.gif" data-search="stlegcurl.gif image046.gif" title="STLegCurl.gif (image046.gif)"><img src="image046.gif" alt="STLegCurl.gif" loading="lazy"><div class="cap">STLegCurl.gif</div></div>
+    <div class="tile" data-src="image047.gif" data-label="TBStraightLegDeadlift.gif" data-search="tbstraightlegdeadlift.gif image047.gif" title="TBStraightLegDeadlift.gif (image047.gif)"><img src="image047.gif" alt="TBStraightLegDeadlift.gif" loading="lazy"><div class="cap">TBStraightLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image048.gif" data-label="TBStrtBackStrtLegDeadlift.gif" data-search="tbstrtbackstrtlegdeadlift.gif image048.gif" title="TBStrtBackStrtLegDeadlift.gif (image048.gif)"><img src="image048.gif" alt="TBStrtBackStrtLegDeadlift.gif" loading="lazy"><div class="cap">TBStrtBackStrtLegDeadlift.gif</div></div>
+    <div class="tile" data-src="image049.gif" data-label="image049.gif" data-search="image049.gif image049.gif" title="image049.gif"><img src="image049.gif" alt="image049.gif" loading="lazy"><div class="cap">image049.gif</div></div>
+    <div class="tile" data-src="IperestensioniFemorali.gif" data-label="IperestensioniFemorali.gif" data-search="iperestensionifemorali.gif iperestensionifemorali.gif" title="IperestensioniFemorali.gif"><img src="IperestensioniFemorali.gif" alt="IperestensioniFemorali.gif" loading="lazy"><div class="cap">IperestensioniFemorali.gif</div></div>
+    <div class="tile" data-src="LegCurlBustoAvanti.gif" data-label="LegCurlBustoAvanti.gif" data-search="legcurlbustoavanti.gif legcurlbustoavanti.gif" title="LegCurlBustoAvanti.gif"><img src="LegCurlBustoAvanti.gif" alt="LegCurlBustoAvanti.gif" loading="lazy"><div class="cap">LegCurlBustoAvanti.gif</div></div>
+    <div class="tile" data-src="LegCurlSuLegExtension.gif" data-label="LegCurlSuLegExtension.gif" data-search="legcurlsulegextension.gif legcurlsulegextension.gif" title="LegCurlSuLegExtension.gif"><img src="LegCurlSuLegExtension.gif" alt="LegCurlSuLegExtension.gif" loading="lazy"><div class="cap">LegCurlSuLegExtension.gif</div></div>
+    <div class="tile" data-src="RumeniHex.gif" data-label="RumeniHex.gif" data-search="rumenihex.gif rumenihex.gif" title="RumeniHex.gif"><img src="RumeniHex.gif" alt="RumeniHex.gif" loading="lazy"><div class="cap">RumeniHex.gif</div></div>
+    <div class="tile" data-src="StacchiRumeniBilancRialzi.gif" data-label="Stacchi Rumeni Bilanc Rialzi" data-search="stacchi rumeni bilanc rialzi stacchirumenibilancrialzi.gif" title="Stacchi Rumeni Bilanc Rialzi (StacchiRumeniBilancRialzi.gif)"><img src="StacchiRumeniBilancRialzi.gif" alt="Stacchi Rumeni Bilanc Rialzi" loading="lazy"><div class="cap">Stacchi Rumeni Bilanc Rialzi</div></div>
+    <div class="tile" data-src="STHangingLegCurl.gif" data-label="STHangingLegCurl.gif" data-search="sthanginglegcurl.gif sthanginglegcurl.gif" title="STHangingLegCurl.gif"><img src="STHangingLegCurl.gif" alt="STHangingLegCurl.gif" loading="lazy"><div class="cap">STHangingLegCurl.gif</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>

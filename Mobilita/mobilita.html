@@ -4,55 +4,183 @@
   <meta charset="UTF-8">
   <title>Mobilità</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="Esercizi-bacino-e-anche-05.png" alt="Esercizi-bacino-e-anche-05.png">
-    <img src="torsioneQuadrupedia.gif" alt="torsioneQuadrupedia.gif">
-    <img src="TorsioneBustoSedutoGambeDistese.gif" alt="TorsioneBustoSedutoGambeDistese.gif">
-    <img src="supinata.gif" alt="supinata.gif">
-    <img src="Superman.gif" alt="Superman.gif">
-    <img src="StretchGluteiSedia.gif" alt="StretchGluteiSedia.gif">
-    <img src="StretchAdductor.gif" alt="StretchAdductor.gif">
-    <img src="spallemob.gif" alt="spallemob.gif">
-    <img src="SfingeCane.gif" alt="SfingeCane.gif">
-    <img src="SdraiatoGambaGinocchioOpposto.gif" alt="SdraiatoGambaGinocchioOpposto.gif">
-    <img src="SchienaAForbice.gif" alt="SchienaAForbice.gif">
-    <img src="RanaProna.gif" alt="RanaProna.gif">
-    <img src="pronata.gif" alt="pronata.gif">
-    <img src="Pigeon.gif" alt="Pigeon.gif">
-    <img src="InPiediPiriforme.gif" alt="InPiediPiriforme.gif">
-    <img src="GinocchioOpposto.gif" alt="GinocchioOpposto.gif">
-    <img src="Gatto.gif" alt="Gatto.gif">
-    <img src="Frogger.gif" alt="Frogger.gif">
-    <img src="DuckWalk.gif" alt="DuckWalk.gif">
-    <img src="DependableUnrulyAvians-max-14mb.gif" alt="DependableUnrulyAvians-max-14mb.gif">
-    <img src="Crab-Walks.gif" alt="Crab-Walks.gif">
-    <img src="BearCrawl.gif" alt="BearCrawl.gif">
-    <img src="AltGroiner.gif" alt="AltGroiner.gif">
-    <img src="AllungFemoInPiedi.gif" alt="AllungFemoInPiedi.gif">
-    <img src="AffCammAnche.gif" alt="AffCammAnche.gif">
-    <img src="SpalleSuFitball.jpg" alt="SpalleSuFitball.jpg">
-    <img src="MobilitaAnche9090.gif" alt="MobilitaAnche9090.gif">
-    <img src="AffondoAvantiElastico.gif" alt="AffondoAvantiElastico.gif">
-    <img src="MobilitaAncaElasticodiLatoAvantiIndietro.gif" alt="MobilitaAncaElasticodiLatoAvantiIndietro.gif">
-    <img src="MobilitaAncaElasticoAddAbd.gif" alt="MobilitaAncaElasticoAddAbd.gif">
-    <img src="MobilitaAncaInquadrupediaElasticoAlto.gif" alt="MobilitaAncaInquadrupediaElasticoAlto.gif">
-    <img src="PullApart.gif" alt="PullApart.gif">
-    <img src="HipHike.gif" alt="HipHike.gif">
-    <img src="HipOpeners.gif" alt="HipOpeners.gif">
-	    <img src="LegSwing.gif" alt="LegSwing.gif">
-	
-  <img src="LungeStretchTorsione.gif" alt=""><img src="C:\Repos\Esercizi\Mobilita\MobStabPiede.png" alt=""><img src="C:\Repos\Esercizi\Mobilita\ThreadTheNeedle.gif" alt=""><img src="C:\Repos\Esercizi\Mobilita\OpenBook.gif" alt=""><img src="C:\Repos\Esercizi\Mobilita\BearCrawl2.gif" alt=""><img src="C:\Repos\Esercizi\Mobilita\PushUpPlus.gif" alt=""><img src="C:\Repos\Esercizi\Mobilita\Wall-Slides.gif" alt=""></div>
+  <div class="topbar">
+    <span class="sector-title">Mobilità</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">42 / 42</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
+  </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Mobilita/">
+    <div class="tile" data-src="AffCammAnche.gif" data-label="AffCammAnche.gif" data-search="affcammanche.gif affcammanche.gif" title="AffCammAnche.gif"><img src="AffCammAnche.gif" alt="AffCammAnche.gif" loading="lazy"><div class="cap">AffCammAnche.gif</div></div>
+    <div class="tile" data-src="AffondoAvantiElastico.gif" data-label="AffondoAvantiElastico.gif" data-search="affondoavantielastico.gif affondoavantielastico.gif" title="AffondoAvantiElastico.gif"><img src="AffondoAvantiElastico.gif" alt="AffondoAvantiElastico.gif" loading="lazy"><div class="cap">AffondoAvantiElastico.gif</div></div>
+    <div class="tile" data-src="AllungFemoInPiedi.gif" data-label="AllungFemoInPiedi.gif" data-search="allungfemoinpiedi.gif allungfemoinpiedi.gif" title="AllungFemoInPiedi.gif"><img src="AllungFemoInPiedi.gif" alt="AllungFemoInPiedi.gif" loading="lazy"><div class="cap">AllungFemoInPiedi.gif</div></div>
+    <div class="tile" data-src="AltGroiner.gif" data-label="AltGroiner.gif" data-search="altgroiner.gif altgroiner.gif" title="AltGroiner.gif"><img src="AltGroiner.gif" alt="AltGroiner.gif" loading="lazy"><div class="cap">AltGroiner.gif</div></div>
+    <div class="tile" data-src="BearCrawl.gif" data-label="BearCrawl.gif" data-search="bearcrawl.gif bearcrawl.gif" title="BearCrawl.gif"><img src="BearCrawl.gif" alt="BearCrawl.gif" loading="lazy"><div class="cap">BearCrawl.gif</div></div>
+    <div class="tile" data-src="BearCrawl2.gif" data-label="Bear Crawl2" data-search="bear crawl2 bearcrawl2.gif" title="Bear Crawl2 (BearCrawl2.gif)"><img src="BearCrawl2.gif" alt="Bear Crawl2" loading="lazy"><div class="cap">Bear Crawl2</div></div>
+    <div class="tile" data-src="Crab-Walks.gif" data-label="Crab-Walks.gif" data-search="crab-walks.gif crab-walks.gif" title="Crab-Walks.gif"><img src="Crab-Walks.gif" alt="Crab-Walks.gif" loading="lazy"><div class="cap">Crab-Walks.gif</div></div>
+    <div class="tile" data-src="DependableUnrulyAvians-max-14mb.gif" data-label="DependableUnrulyAvians-max-14mb.gif" data-search="dependableunrulyavians-max-14mb.gif dependableunrulyavians-max-14mb.gif" title="DependableUnrulyAvians-max-14mb.gif"><img src="DependableUnrulyAvians-max-14mb.gif" alt="DependableUnrulyAvians-max-14mb.gif" loading="lazy"><div class="cap">DependableUnrulyAvians-max-14mb.gif</div></div>
+    <div class="tile" data-src="DuckWalk.gif" data-label="DuckWalk.gif" data-search="duckwalk.gif duckwalk.gif" title="DuckWalk.gif"><img src="DuckWalk.gif" alt="DuckWalk.gif" loading="lazy"><div class="cap">DuckWalk.gif</div></div>
+    <div class="tile" data-src="Esercizi-bacino-e-anche-05.png" data-label="Esercizi-bacino-e-anche-05.png" data-search="esercizi-bacino-e-anche-05.png esercizi-bacino-e-anche-05.png" title="Esercizi-bacino-e-anche-05.png"><img src="Esercizi-bacino-e-anche-05.png" alt="Esercizi-bacino-e-anche-05.png" loading="lazy"><div class="cap">Esercizi-bacino-e-anche-05.png</div></div>
+    <div class="tile" data-src="Frogger.gif" data-label="Frogger.gif" data-search="frogger.gif frogger.gif" title="Frogger.gif"><img src="Frogger.gif" alt="Frogger.gif" loading="lazy"><div class="cap">Frogger.gif</div></div>
+    <div class="tile" data-src="Gatto.gif" data-label="Gatto.gif" data-search="gatto.gif gatto.gif" title="Gatto.gif"><img src="Gatto.gif" alt="Gatto.gif" loading="lazy"><div class="cap">Gatto.gif</div></div>
+    <div class="tile" data-src="GinocchioOpposto.gif" data-label="GinocchioOpposto.gif" data-search="ginocchioopposto.gif ginocchioopposto.gif" title="GinocchioOpposto.gif"><img src="GinocchioOpposto.gif" alt="GinocchioOpposto.gif" loading="lazy"><div class="cap">GinocchioOpposto.gif</div></div>
+    <div class="tile" data-src="HipHike.gif" data-label="HipHike.gif" data-search="hiphike.gif hiphike.gif" title="HipHike.gif"><img src="HipHike.gif" alt="HipHike.gif" loading="lazy"><div class="cap">HipHike.gif</div></div>
+    <div class="tile" data-src="HipOpeners.gif" data-label="HipOpeners.gif" data-search="hipopeners.gif hipopeners.gif" title="HipOpeners.gif"><img src="HipOpeners.gif" alt="HipOpeners.gif" loading="lazy"><div class="cap">HipOpeners.gif</div></div>
+    <div class="tile" data-src="InPiediPiriforme.gif" data-label="InPiediPiriforme.gif" data-search="inpiedipiriforme.gif inpiedipiriforme.gif" title="InPiediPiriforme.gif"><img src="InPiediPiriforme.gif" alt="InPiediPiriforme.gif" loading="lazy"><div class="cap">InPiediPiriforme.gif</div></div>
+    <div class="tile" data-src="LegSwing.gif" data-label="LegSwing.gif" data-search="legswing.gif legswing.gif" title="LegSwing.gif"><img src="LegSwing.gif" alt="LegSwing.gif" loading="lazy"><div class="cap">LegSwing.gif</div></div>
+    <div class="tile" data-src="LungeStretchTorsione.gif" data-label="Lunge Stretch Torsione" data-search="lunge stretch torsione lungestretchtorsione.gif" title="Lunge Stretch Torsione (LungeStretchTorsione.gif)"><img src="LungeStretchTorsione.gif" alt="Lunge Stretch Torsione" loading="lazy"><div class="cap">Lunge Stretch Torsione</div></div>
+    <div class="tile" data-src="MobilitaAncaElasticoAddAbd.gif" data-label="MobilitaAncaElasticoAddAbd.gif" data-search="mobilitaancaelasticoaddabd.gif mobilitaancaelasticoaddabd.gif" title="MobilitaAncaElasticoAddAbd.gif"><img src="MobilitaAncaElasticoAddAbd.gif" alt="MobilitaAncaElasticoAddAbd.gif" loading="lazy"><div class="cap">MobilitaAncaElasticoAddAbd.gif</div></div>
+    <div class="tile" data-src="MobilitaAncaElasticodiLatoAvantiIndietro.gif" data-label="MobilitaAncaElasticodiLatoAvantiIndietro.gif" data-search="mobilitaancaelasticodilatoavantiindietro.gif mobilitaancaelasticodilatoavantiindietro.gif" title="MobilitaAncaElasticodiLatoAvantiIndietro.gif"><img src="MobilitaAncaElasticodiLatoAvantiIndietro.gif" alt="MobilitaAncaElasticodiLatoAvantiIndietro.gif" loading="lazy"><div class="cap">MobilitaAncaElasticodiLatoAvantiIndietro.gif</div></div>
+    <div class="tile" data-src="MobilitaAncaInquadrupediaElasticoAlto.gif" data-label="MobilitaAncaInquadrupediaElasticoAlto.gif" data-search="mobilitaancainquadrupediaelasticoalto.gif mobilitaancainquadrupediaelasticoalto.gif" title="MobilitaAncaInquadrupediaElasticoAlto.gif"><img src="MobilitaAncaInquadrupediaElasticoAlto.gif" alt="MobilitaAncaInquadrupediaElasticoAlto.gif" loading="lazy"><div class="cap">MobilitaAncaInquadrupediaElasticoAlto.gif</div></div>
+    <div class="tile" data-src="MobilitaAnche9090.gif" data-label="MobilitaAnche9090.gif" data-search="mobilitaanche9090.gif mobilitaanche9090.gif" title="MobilitaAnche9090.gif"><img src="MobilitaAnche9090.gif" alt="MobilitaAnche9090.gif" loading="lazy"><div class="cap">MobilitaAnche9090.gif</div></div>
+    <div class="tile" data-src="MobStabPiede.png" data-label="Mob Stab Piede" data-search="mob stab piede mobstabpiede.png" title="Mob Stab Piede (MobStabPiede.png)"><img src="MobStabPiede.png" alt="Mob Stab Piede" loading="lazy"><div class="cap">Mob Stab Piede</div></div>
+    <div class="tile" data-src="OpenBook.gif" data-label="Open Book" data-search="open book openbook.gif" title="Open Book (OpenBook.gif)"><img src="OpenBook.gif" alt="Open Book" loading="lazy"><div class="cap">Open Book</div></div>
+    <div class="tile" data-src="Pigeon.gif" data-label="Pigeon.gif" data-search="pigeon.gif pigeon.gif" title="Pigeon.gif"><img src="Pigeon.gif" alt="Pigeon.gif" loading="lazy"><div class="cap">Pigeon.gif</div></div>
+    <div class="tile" data-src="pronata.gif" data-label="pronata.gif" data-search="pronata.gif pronata.gif" title="pronata.gif"><img src="pronata.gif" alt="pronata.gif" loading="lazy"><div class="cap">pronata.gif</div></div>
+    <div class="tile" data-src="PullApart.gif" data-label="PullApart.gif" data-search="pullapart.gif pullapart.gif" title="PullApart.gif"><img src="PullApart.gif" alt="PullApart.gif" loading="lazy"><div class="cap">PullApart.gif</div></div>
+    <div class="tile" data-src="PushUpPlus.gif" data-label="Push Up Plus" data-search="push up plus pushupplus.gif" title="Push Up Plus (PushUpPlus.gif)"><img src="PushUpPlus.gif" alt="Push Up Plus" loading="lazy"><div class="cap">Push Up Plus</div></div>
+    <div class="tile" data-src="RanaProna.gif" data-label="RanaProna.gif" data-search="ranaprona.gif ranaprona.gif" title="RanaProna.gif"><img src="RanaProna.gif" alt="RanaProna.gif" loading="lazy"><div class="cap">RanaProna.gif</div></div>
+    <div class="tile" data-src="SchienaAForbice.gif" data-label="SchienaAForbice.gif" data-search="schienaaforbice.gif schienaaforbice.gif" title="SchienaAForbice.gif"><img src="SchienaAForbice.gif" alt="SchienaAForbice.gif" loading="lazy"><div class="cap">SchienaAForbice.gif</div></div>
+    <div class="tile" data-src="SdraiatoGambaGinocchioOpposto.gif" data-label="SdraiatoGambaGinocchioOpposto.gif" data-search="sdraiatogambaginocchioopposto.gif sdraiatogambaginocchioopposto.gif" title="SdraiatoGambaGinocchioOpposto.gif"><img src="SdraiatoGambaGinocchioOpposto.gif" alt="SdraiatoGambaGinocchioOpposto.gif" loading="lazy"><div class="cap">SdraiatoGambaGinocchioOpposto.gif</div></div>
+    <div class="tile" data-src="SfingeCane.gif" data-label="SfingeCane.gif" data-search="sfingecane.gif sfingecane.gif" title="SfingeCane.gif"><img src="SfingeCane.gif" alt="SfingeCane.gif" loading="lazy"><div class="cap">SfingeCane.gif</div></div>
+    <div class="tile" data-src="spallemob.gif" data-label="spallemob.gif" data-search="spallemob.gif spallemob.gif" title="spallemob.gif"><img src="spallemob.gif" alt="spallemob.gif" loading="lazy"><div class="cap">spallemob.gif</div></div>
+    <div class="tile" data-src="SpalleSuFitball.jpg" data-label="SpalleSuFitball.jpg" data-search="spallesufitball.jpg spallesufitball.jpg" title="SpalleSuFitball.jpg"><img src="SpalleSuFitball.jpg" alt="SpalleSuFitball.jpg" loading="lazy"><div class="cap">SpalleSuFitball.jpg</div></div>
+    <div class="tile" data-src="StretchAdductor.gif" data-label="StretchAdductor.gif" data-search="stretchadductor.gif stretchadductor.gif" title="StretchAdductor.gif"><img src="StretchAdductor.gif" alt="StretchAdductor.gif" loading="lazy"><div class="cap">StretchAdductor.gif</div></div>
+    <div class="tile" data-src="StretchGluteiSedia.gif" data-label="StretchGluteiSedia.gif" data-search="stretchgluteisedia.gif stretchgluteisedia.gif" title="StretchGluteiSedia.gif"><img src="StretchGluteiSedia.gif" alt="StretchGluteiSedia.gif" loading="lazy"><div class="cap">StretchGluteiSedia.gif</div></div>
+    <div class="tile" data-src="Superman.gif" data-label="Superman.gif" data-search="superman.gif superman.gif" title="Superman.gif"><img src="Superman.gif" alt="Superman.gif" loading="lazy"><div class="cap">Superman.gif</div></div>
+    <div class="tile" data-src="supinata.gif" data-label="supinata.gif" data-search="supinata.gif supinata.gif" title="supinata.gif"><img src="supinata.gif" alt="supinata.gif" loading="lazy"><div class="cap">supinata.gif</div></div>
+    <div class="tile" data-src="ThreadTheNeedle.gif" data-label="Thread The Needle" data-search="thread the needle threadtheneedle.gif" title="Thread The Needle (ThreadTheNeedle.gif)"><img src="ThreadTheNeedle.gif" alt="Thread The Needle" loading="lazy"><div class="cap">Thread The Needle</div></div>
+    <div class="tile" data-src="TorsioneBustoSedutoGambeDistese.gif" data-label="TorsioneBustoSedutoGambeDistese.gif" data-search="torsionebustosedutogambedistese.gif torsionebustosedutogambedistese.gif" title="TorsioneBustoSedutoGambeDistese.gif"><img src="TorsioneBustoSedutoGambeDistese.gif" alt="TorsioneBustoSedutoGambeDistese.gif" loading="lazy"><div class="cap">TorsioneBustoSedutoGambeDistese.gif</div></div>
+    <div class="tile" data-src="torsioneQuadrupedia.gif" data-label="torsioneQuadrupedia.gif" data-search="torsionequadrupedia.gif torsionequadrupedia.gif" title="torsioneQuadrupedia.gif"><img src="torsioneQuadrupedia.gif" alt="torsioneQuadrupedia.gif" loading="lazy"><div class="cap">torsioneQuadrupedia.gif</div></div>
+    <div class="tile" data-src="Wall-Slides.gif" data-label="Wall Slides" data-search="wall slides wall-slides.gif" title="Wall Slides (Wall-Slides.gif)"><img src="Wall-Slides.gif" alt="Wall Slides" loading="lazy"><div class="cap">Wall Slides</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
