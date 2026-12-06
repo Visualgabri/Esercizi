@@ -4,126 +4,254 @@
   <meta charset="UTF-8">
   <title>Quadricipiti</title>
   <style>
-    body { margin: 0; padding: 0; background: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: #000; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px; background: rgba(12, 12, 14, 0.94);
+      border-bottom: 1px solid #222; font-size: 12px;
+    }
+    .topbar .sector-title { font-weight: 600; color: #f3f4f6; white-space: nowrap; }
+    .topbar input {
+      flex: 1; max-width: 340px; padding: 3px 8px;
+      background: #18181b; color: #fff; border: 1px solid #333; border-radius: 4px;
+      font-size: 12px; outline: none;
+    }
+    .topbar input:focus { border-color: #38bdf8; }
+    .topbar .count { color: #9ca3af; font-size: 11px; white-space: nowrap; }
+    .topbar .hint { margin-left: auto; color: #71717a; font-size: 11px; white-space: nowrap; }
     .gallery { display: flex; flex-wrap: wrap; }
-    .gallery img { width: 160px; height: 120px; object-fit: contain; border: none; margin: 0; padding: 0; }
+    .tile {
+      position: relative; width: 160px; height: 120px;
+      margin: 0; padding: 0; overflow: hidden; cursor: pointer; background: #000;
+    }
+    .tile img {
+      width: 160px; height: 120px; object-fit: contain;
+      border: none; margin: 0; padding: 0; display: block;
+    }
+    .tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 4px 5px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 11px; line-height: 1.2; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.12s ease;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .tile:hover { outline: 1px solid #38bdf8; outline-offset: -1px; z-index: 2; }
+    .tile:hover .cap { opacity: 1; }
+    .tile.copied { outline: 2px solid #22c55e; outline-offset: -2px; z-index: 3; }
+    .tile.hidden { display: none; }
+    #toast {
+      position: fixed; right: 14px; bottom: 14px; z-index: 100;
+      background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="gallery">
-    <img src="AffondiAvantiMPStep.gif" alt="Affondi in avanti al Multipower con step">
-    <img src="InclineSquat.gif" alt="Squat inclinato">
-    <img src="PendulumSquat.jpg" alt="Pendulum Squat">
-    <img src="PistolSedia.gif" alt="Pistol Squat assistito con sedia">
-    <img src="SissySquatDB.gif" alt="Sissy Squat con manubrio">
-    <img src="SissySquatElastico.gif" alt="Sissy Squat con elastico">
-    <img src="SquatDBLateral.gif" alt="Squat laterale con manubrio">
-    <img src="SquatFermo.gif" alt="Squat con fermo in basso">
-    <img src="affondoInstab.gif" alt="Affondo su superficie instabile">
-    <img src="image001.gif" alt="Pistol Squat assistito (Self-Assisted)">
-    <img src="image002.gif" alt="Step Down assistito">
-    <img src="image003.gif" alt="Front Squat con bilanciere">
-    <img src="image004.gif" alt="Full Squat con bilanciere (Squat completo)">
-    <img src="image005.gif" alt="Hack Squat con bilanciere">
-    <img src="image006.gif" alt="Hack Squat con bilanciere (errore esecuzione)">
-    <img src="image007.gif" alt="Step Up laterale con bilanciere">
-    <img src="image008.gif" alt="Affondi con bilanciere (Focus Quadricipiti)">
-    <img src="image009.gif" alt="Split Squat bulgaro con bilanciere">
-    <img src="image010.gif" alt="Squat su una gamba con bilanciere">
-    <img src="image011.gif" alt="Squat con bilanciere (alto)">
-    <img src="image012.gif" alt="Squat con bilanciere (montaggio/smontaggio)">
-    <img src="image013.gif" alt="Step Up con bilanciere">
-    <img src="image014.gif" alt="Step Down alternato a corpo libero">
-    <img src="image015.gif" alt="Step Up laterale a corpo libero">
-    <img src="image016.gif" alt="Affondi a corpo libero">
-    <img src="image017.gif" alt="Split Squat bulgaro a corpo libero">
-    <img src="image018.gif" alt="Squat su una gamba (gamba indietro)">
-    <img src="image019.gif" alt="Pistol Squat a corpo libero">
-    <img src="image020.gif" alt="Squat su una gamba assistito">
-    <img src="image021.gif" alt="Sissy Squat a corpo libero">
-    <img src="image022.gif" alt="Split Squat a corpo libero">
-    <img src="image023.gif" alt="Step Down a corpo libero">
-    <img src="image024.gif" alt="Step Down da rialzo">
-    <img src="image025.gif" alt="Step Up a corpo libero">
-    <img src="image026.gif" alt="Affondi ai cavi">
-    <img src="image027.gif" alt="Affondi un braccio ai cavi">
-    <img src="image028.gif" alt="Affondi ai cavi (Focus Quadricipiti)">
-    <img src="image029.gif" alt="Affondi indietro ai cavi">
-    <img src="image030.gif" alt="Split Squat bulgaro ai cavi">
-    <img src="image031.gif" alt="Split Squat bulgaro un braccio ai cavi">
-    <img src="image032.gif" alt="Squat ai cavi">
-    <img src="image033.gif" alt="Squat ai cavi (Variante 2)">
-    <img src="image034.gif" alt="Squat ai cavi con cintura">
-    <img src="image035.gif" alt="Leg Extension in piedi ai cavi">
-    <img src="image036.gif" alt="Step Down ai cavi">
-    <img src="image037.gif" alt="Step Up ai cavi">
-    <img src="image038.gif" alt="Squat 3/4 ai cavi">
-    <img src="image039.gif" alt="Front Squat con manubri">
-    <img src="image041.gif" alt="Affondi con manubri (Focus Quadricipiti)">
-    <img src="image042.gif" alt="Split Squat bulgaro con manubri">
-    <img src="image043.gif" alt="Squat su una gamba con manubri">
-    <img src="image044.gif" alt="Squat con manubri">
-    <img src="image048.gif" alt="Leg Press 45 gradi (Focus Quadricipiti)">
-    <img src="image049.gif" alt="Leg Extension alternata">
-    <img src="image050.gif" alt="Leg Extension alternata (Hammer)">
-    <img src="image051.gif" alt="Leg Extension alternata unilaterale">
-    <img src="image052.gif" alt="Leg Press alternata">
-    <img src="image053.gif" alt="Leg Press orizzontale alternata">
-    <img src="image054.gif" alt="V-Squat alternato su una gamba (Split)">
-    <img src="image055.gif" alt="Front Squat alla macchina (Leverage)">
-    <img src="image056.gif" alt="Full Squat alla macchina (Leverage)">
-    <img src="image057.gif" alt="Hack Press alla macchina">
-    <img src="image058.gif" alt="Hack Squat alla macchina">
-    <img src="image059.gif" alt="Hack Squat (Focus Quadricipiti)">
-    <img src="image060.gif" alt="Leg Extension">
-    <img src="image061.gif" alt="Leg Extension (Hammer Strength)">
-    <img src="image062.gif" alt="Leg Press orizzontale (Lying)">
-    <img src="image063.gif" alt="Leg Press orizzontale (Hammer)">
-    <img src="image064.gif" alt="Affondi indietro alla macchina (Leverage)">
-    <img src="image065.gif" alt="Leg Press seduto">
-    <img src="image066.gif" alt="Leg Press seduto (Hammer - Focus Quadricipiti)">
-    <img src="image067.gif" alt="Leg Press orizzontale una gamba">
-    <img src="image068.gif" alt="Leg Press una gamba">
-    <img src="image069.gif" alt="Split Squat bulgaro alla macchina (Leverage)">
-    <img src="image070.gif" alt="V-Squat una gamba (Split - Focus Quadricipiti)">
-    <img src="image071.gif" alt="V-Squat una gamba (Focus Quadricipiti)">
-    <img src="image072.gif" alt="Affondi indietro al Multipower">
-    <img src="image073.gif" alt="Split Squat bulgaro al Multipower">
-    <img src="image074.gif" alt="Split Squat al Multipower">
-    <img src="image075.gif" alt="Squat al Multipower (Focus Quadricipiti)">
-    <img src="image076.gif" alt="V-Squat (Split)">
-    <img src="image077.gif" alt="Squat caricabile (Plate Loaded 2)">
-    <img src="image078.gif" alt="Squat alla macchina (Leverage - Focus Quadricipiti)">
-    <img src="image079.gif" alt="Squat caricabile (Plate Loaded - Focus Quadricipiti)">
-    <img src="image080.gif" alt="V-Squat (Focus Quadricipiti)">
-    <img src="image081.gif" alt="Squat con Safety Bar">
-    <img src="image082.gif" alt="Squat con Safety Bar (B)">
-    <img src="image083.gif" alt="Squat con Safety Bar (C)">
-    <img src="image084.gif" alt="Sissy Squat alla panca (Apparatus)">
-    <img src="image085.gif" alt="Leg Press 45 gradi una gamba (Focus Quadricipiti)">
-    <img src="image086.gif" alt="Leg Press 45 gradi alternata (Focus Quadricipiti)">
-    <img src="image087.gif" alt="Hack Squat una gamba (Focus Quadricipiti)">
-    <img src="image088.gif" alt="Leg Press orizzontale caricabile una gamba (Focus Quadricipiti)">
-    <img src="image089.gif" alt="Leg Press orizzontale una gamba (Focus Quadricipiti)">
-    <img src="image090.gif" alt="Leg Press orizzontale singola caricabile">
-    <img src="image091.gif" alt="Affondi indietro una gamba">
-    <img src="image092.gif" alt="Hack Press seduto una gamba">
-    <img src="image093.gif" alt="Leg Press 45 gradi una gamba">
-    <img src="image094.gif" alt="Hack Squat una gamba">
-    <img src="image095.gif" alt="Squat una gamba alla macchina (Leverage)">
-    <img src="image096.gif" alt="Front Squat al Multipower">
-    <img src="image097.gif" alt="Front Squat al Multipower (Focus Quadricipiti)">
-    <img src="image098.gif" alt="Hack Squat al Multipower">
-    <img src="image099.gif" alt="Split Squat bulgaro al Multipower">
-    <img src="image100.gif" alt="Split Squat al Multipower">
-    <img src="image101.gif" alt="Squat al Multipower (Focus Quadricipiti)">
-    <img src="image102.gif" alt="Sissy Squat zavorrato">
-    <img src="image103.gif" alt="Sissy Squat alla panca zavorrato">
-    <img src="image104.gif" alt="Squat zavorrato (con cintura)">
-    <img src="image105.gif" alt="Squat con bilanciere (Setup)">
-    <img src="image106.gif" alt="Squat con bilanciere (esecuzione completa)">
-    <img src="image107.gif" alt="Squat con bilanciere (vista laterale)">
-    <img src="sediamuro.jpg" alt="Sedia al muro (Wall Sit)">
+  <div class="topbar">
+    <span class="sector-title">Quadricipiti</span>
+    <input id="q" type="search" placeholder="Filtra esercizio o file... (ESC pulisce)" autocomplete="off">
+    <span id="cnt" class="count">113 / 113</span>
+    <span class="hint">Passa il mouse: nome &bull; Click: copia percorso</span>
   </div>
+  <div class="gallery" id="gallery" data-local-base="file:///C:/Repos/Esercizi/Quadricipiti/">
+    <div class="tile" data-src="AffondiAvantiMPStep.gif" data-label="Affondi in avanti al Multipower con step" data-search="affondi in avanti al multipower con step affondiavantimpstep.gif" title="Affondi in avanti al Multipower con step (AffondiAvantiMPStep.gif)"><img src="AffondiAvantiMPStep.gif" alt="Affondi in avanti al Multipower con step" loading="lazy"><div class="cap">Affondi in avanti al Multipower con step</div></div>
+    <div class="tile" data-src="affondoInstab.gif" data-label="Affondo su superficie instabile" data-search="affondo su superficie instabile affondoinstab.gif" title="Affondo su superficie instabile (affondoInstab.gif)"><img src="affondoInstab.gif" alt="Affondo su superficie instabile" loading="lazy"><div class="cap">Affondo su superficie instabile</div></div>
+    <div class="tile" data-src="image001.gif" data-label="Pistol Squat assistito (Self-Assisted)" data-search="pistol squat assistito (self-assisted) image001.gif" title="Pistol Squat assistito (Self-Assisted) (image001.gif)"><img src="image001.gif" alt="Pistol Squat assistito (Self-Assisted)" loading="lazy"><div class="cap">Pistol Squat assistito (Self-Assisted)</div></div>
+    <div class="tile" data-src="image002.gif" data-label="Step Down assistito" data-search="step down assistito image002.gif" title="Step Down assistito (image002.gif)"><img src="image002.gif" alt="Step Down assistito" loading="lazy"><div class="cap">Step Down assistito</div></div>
+    <div class="tile" data-src="image003.gif" data-label="Front Squat con bilanciere" data-search="front squat con bilanciere image003.gif" title="Front Squat con bilanciere (image003.gif)"><img src="image003.gif" alt="Front Squat con bilanciere" loading="lazy"><div class="cap">Front Squat con bilanciere</div></div>
+    <div class="tile" data-src="image004.gif" data-label="Full Squat con bilanciere (Squat completo)" data-search="full squat con bilanciere (squat completo) image004.gif" title="Full Squat con bilanciere (Squat completo) (image004.gif)"><img src="image004.gif" alt="Full Squat con bilanciere (Squat completo)" loading="lazy"><div class="cap">Full Squat con bilanciere (Squat completo)</div></div>
+    <div class="tile" data-src="image005.gif" data-label="Hack Squat con bilanciere" data-search="hack squat con bilanciere image005.gif" title="Hack Squat con bilanciere (image005.gif)"><img src="image005.gif" alt="Hack Squat con bilanciere" loading="lazy"><div class="cap">Hack Squat con bilanciere</div></div>
+    <div class="tile" data-src="image006.gif" data-label="Hack Squat con bilanciere (errore esecuzione)" data-search="hack squat con bilanciere (errore esecuzione) image006.gif" title="Hack Squat con bilanciere (errore esecuzione) (image006.gif)"><img src="image006.gif" alt="Hack Squat con bilanciere (errore esecuzione)" loading="lazy"><div class="cap">Hack Squat con bilanciere (errore esecuzione)</div></div>
+    <div class="tile" data-src="image007.gif" data-label="Step Up laterale con bilanciere" data-search="step up laterale con bilanciere image007.gif" title="Step Up laterale con bilanciere (image007.gif)"><img src="image007.gif" alt="Step Up laterale con bilanciere" loading="lazy"><div class="cap">Step Up laterale con bilanciere</div></div>
+    <div class="tile" data-src="image008.gif" data-label="Affondi con bilanciere (Focus Quadricipiti)" data-search="affondi con bilanciere (focus quadricipiti) image008.gif" title="Affondi con bilanciere (Focus Quadricipiti) (image008.gif)"><img src="image008.gif" alt="Affondi con bilanciere (Focus Quadricipiti)" loading="lazy"><div class="cap">Affondi con bilanciere (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image009.gif" data-label="Split Squat bulgaro con bilanciere" data-search="split squat bulgaro con bilanciere image009.gif" title="Split Squat bulgaro con bilanciere (image009.gif)"><img src="image009.gif" alt="Split Squat bulgaro con bilanciere" loading="lazy"><div class="cap">Split Squat bulgaro con bilanciere</div></div>
+    <div class="tile" data-src="image010.gif" data-label="Squat su una gamba con bilanciere" data-search="squat su una gamba con bilanciere image010.gif" title="Squat su una gamba con bilanciere (image010.gif)"><img src="image010.gif" alt="Squat su una gamba con bilanciere" loading="lazy"><div class="cap">Squat su una gamba con bilanciere</div></div>
+    <div class="tile" data-src="image011.gif" data-label="Squat con bilanciere (alto)" data-search="squat con bilanciere (alto) image011.gif" title="Squat con bilanciere (alto) (image011.gif)"><img src="image011.gif" alt="Squat con bilanciere (alto)" loading="lazy"><div class="cap">Squat con bilanciere (alto)</div></div>
+    <div class="tile" data-src="image012.gif" data-label="Squat con bilanciere (montaggio/smontaggio)" data-search="squat con bilanciere (montaggio/smontaggio) image012.gif" title="Squat con bilanciere (montaggio/smontaggio) (image012.gif)"><img src="image012.gif" alt="Squat con bilanciere (montaggio/smontaggio)" loading="lazy"><div class="cap">Squat con bilanciere (montaggio/smontaggio)</div></div>
+    <div class="tile" data-src="image013.gif" data-label="Step Up con bilanciere" data-search="step up con bilanciere image013.gif" title="Step Up con bilanciere (image013.gif)"><img src="image013.gif" alt="Step Up con bilanciere" loading="lazy"><div class="cap">Step Up con bilanciere</div></div>
+    <div class="tile" data-src="image014.gif" data-label="Step Down alternato a corpo libero" data-search="step down alternato a corpo libero image014.gif" title="Step Down alternato a corpo libero (image014.gif)"><img src="image014.gif" alt="Step Down alternato a corpo libero" loading="lazy"><div class="cap">Step Down alternato a corpo libero</div></div>
+    <div class="tile" data-src="image015.gif" data-label="Step Up laterale a corpo libero" data-search="step up laterale a corpo libero image015.gif" title="Step Up laterale a corpo libero (image015.gif)"><img src="image015.gif" alt="Step Up laterale a corpo libero" loading="lazy"><div class="cap">Step Up laterale a corpo libero</div></div>
+    <div class="tile" data-src="image016.gif" data-label="Affondi a corpo libero" data-search="affondi a corpo libero image016.gif" title="Affondi a corpo libero (image016.gif)"><img src="image016.gif" alt="Affondi a corpo libero" loading="lazy"><div class="cap">Affondi a corpo libero</div></div>
+    <div class="tile" data-src="image017.gif" data-label="Split Squat bulgaro a corpo libero" data-search="split squat bulgaro a corpo libero image017.gif" title="Split Squat bulgaro a corpo libero (image017.gif)"><img src="image017.gif" alt="Split Squat bulgaro a corpo libero" loading="lazy"><div class="cap">Split Squat bulgaro a corpo libero</div></div>
+    <div class="tile" data-src="image018.gif" data-label="Squat su una gamba (gamba indietro)" data-search="squat su una gamba (gamba indietro) image018.gif" title="Squat su una gamba (gamba indietro) (image018.gif)"><img src="image018.gif" alt="Squat su una gamba (gamba indietro)" loading="lazy"><div class="cap">Squat su una gamba (gamba indietro)</div></div>
+    <div class="tile" data-src="image019.gif" data-label="Pistol Squat a corpo libero" data-search="pistol squat a corpo libero image019.gif" title="Pistol Squat a corpo libero (image019.gif)"><img src="image019.gif" alt="Pistol Squat a corpo libero" loading="lazy"><div class="cap">Pistol Squat a corpo libero</div></div>
+    <div class="tile" data-src="image020.gif" data-label="Squat su una gamba assistito" data-search="squat su una gamba assistito image020.gif" title="Squat su una gamba assistito (image020.gif)"><img src="image020.gif" alt="Squat su una gamba assistito" loading="lazy"><div class="cap">Squat su una gamba assistito</div></div>
+    <div class="tile" data-src="image021.gif" data-label="Sissy Squat a corpo libero" data-search="sissy squat a corpo libero image021.gif" title="Sissy Squat a corpo libero (image021.gif)"><img src="image021.gif" alt="Sissy Squat a corpo libero" loading="lazy"><div class="cap">Sissy Squat a corpo libero</div></div>
+    <div class="tile" data-src="image022.gif" data-label="Split Squat a corpo libero" data-search="split squat a corpo libero image022.gif" title="Split Squat a corpo libero (image022.gif)"><img src="image022.gif" alt="Split Squat a corpo libero" loading="lazy"><div class="cap">Split Squat a corpo libero</div></div>
+    <div class="tile" data-src="image023.gif" data-label="Step Down a corpo libero" data-search="step down a corpo libero image023.gif" title="Step Down a corpo libero (image023.gif)"><img src="image023.gif" alt="Step Down a corpo libero" loading="lazy"><div class="cap">Step Down a corpo libero</div></div>
+    <div class="tile" data-src="image024.gif" data-label="Step Down da rialzo" data-search="step down da rialzo image024.gif" title="Step Down da rialzo (image024.gif)"><img src="image024.gif" alt="Step Down da rialzo" loading="lazy"><div class="cap">Step Down da rialzo</div></div>
+    <div class="tile" data-src="image025.gif" data-label="Step Up a corpo libero" data-search="step up a corpo libero image025.gif" title="Step Up a corpo libero (image025.gif)"><img src="image025.gif" alt="Step Up a corpo libero" loading="lazy"><div class="cap">Step Up a corpo libero</div></div>
+    <div class="tile" data-src="image026.gif" data-label="Affondi ai cavi" data-search="affondi ai cavi image026.gif" title="Affondi ai cavi (image026.gif)"><img src="image026.gif" alt="Affondi ai cavi" loading="lazy"><div class="cap">Affondi ai cavi</div></div>
+    <div class="tile" data-src="image027.gif" data-label="Affondi un braccio ai cavi" data-search="affondi un braccio ai cavi image027.gif" title="Affondi un braccio ai cavi (image027.gif)"><img src="image027.gif" alt="Affondi un braccio ai cavi" loading="lazy"><div class="cap">Affondi un braccio ai cavi</div></div>
+    <div class="tile" data-src="image028.gif" data-label="Affondi ai cavi (Focus Quadricipiti)" data-search="affondi ai cavi (focus quadricipiti) image028.gif" title="Affondi ai cavi (Focus Quadricipiti) (image028.gif)"><img src="image028.gif" alt="Affondi ai cavi (Focus Quadricipiti)" loading="lazy"><div class="cap">Affondi ai cavi (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image029.gif" data-label="Affondi indietro ai cavi" data-search="affondi indietro ai cavi image029.gif" title="Affondi indietro ai cavi (image029.gif)"><img src="image029.gif" alt="Affondi indietro ai cavi" loading="lazy"><div class="cap">Affondi indietro ai cavi</div></div>
+    <div class="tile" data-src="image030.gif" data-label="Split Squat bulgaro ai cavi" data-search="split squat bulgaro ai cavi image030.gif" title="Split Squat bulgaro ai cavi (image030.gif)"><img src="image030.gif" alt="Split Squat bulgaro ai cavi" loading="lazy"><div class="cap">Split Squat bulgaro ai cavi</div></div>
+    <div class="tile" data-src="image031.gif" data-label="Split Squat bulgaro un braccio ai cavi" data-search="split squat bulgaro un braccio ai cavi image031.gif" title="Split Squat bulgaro un braccio ai cavi (image031.gif)"><img src="image031.gif" alt="Split Squat bulgaro un braccio ai cavi" loading="lazy"><div class="cap">Split Squat bulgaro un braccio ai cavi</div></div>
+    <div class="tile" data-src="image032.gif" data-label="Squat ai cavi" data-search="squat ai cavi image032.gif" title="Squat ai cavi (image032.gif)"><img src="image032.gif" alt="Squat ai cavi" loading="lazy"><div class="cap">Squat ai cavi</div></div>
+    <div class="tile" data-src="image033.gif" data-label="Squat ai cavi (Variante 2)" data-search="squat ai cavi (variante 2) image033.gif" title="Squat ai cavi (Variante 2) (image033.gif)"><img src="image033.gif" alt="Squat ai cavi (Variante 2)" loading="lazy"><div class="cap">Squat ai cavi (Variante 2)</div></div>
+    <div class="tile" data-src="image034.gif" data-label="Squat ai cavi con cintura" data-search="squat ai cavi con cintura image034.gif" title="Squat ai cavi con cintura (image034.gif)"><img src="image034.gif" alt="Squat ai cavi con cintura" loading="lazy"><div class="cap">Squat ai cavi con cintura</div></div>
+    <div class="tile" data-src="image035.gif" data-label="Leg Extension in piedi ai cavi" data-search="leg extension in piedi ai cavi image035.gif" title="Leg Extension in piedi ai cavi (image035.gif)"><img src="image035.gif" alt="Leg Extension in piedi ai cavi" loading="lazy"><div class="cap">Leg Extension in piedi ai cavi</div></div>
+    <div class="tile" data-src="image036.gif" data-label="Step Down ai cavi" data-search="step down ai cavi image036.gif" title="Step Down ai cavi (image036.gif)"><img src="image036.gif" alt="Step Down ai cavi" loading="lazy"><div class="cap">Step Down ai cavi</div></div>
+    <div class="tile" data-src="image037.gif" data-label="Step Up ai cavi" data-search="step up ai cavi image037.gif" title="Step Up ai cavi (image037.gif)"><img src="image037.gif" alt="Step Up ai cavi" loading="lazy"><div class="cap">Step Up ai cavi</div></div>
+    <div class="tile" data-src="image038.gif" data-label="Squat 3/4 ai cavi" data-search="squat 3/4 ai cavi image038.gif" title="Squat 3/4 ai cavi (image038.gif)"><img src="image038.gif" alt="Squat 3/4 ai cavi" loading="lazy"><div class="cap">Squat 3/4 ai cavi</div></div>
+    <div class="tile" data-src="image039.gif" data-label="Front Squat con manubri" data-search="front squat con manubri image039.gif" title="Front Squat con manubri (image039.gif)"><img src="image039.gif" alt="Front Squat con manubri" loading="lazy"><div class="cap">Front Squat con manubri</div></div>
+    <div class="tile" data-src="image041.gif" data-label="Affondi con manubri (Focus Quadricipiti)" data-search="affondi con manubri (focus quadricipiti) image041.gif" title="Affondi con manubri (Focus Quadricipiti) (image041.gif)"><img src="image041.gif" alt="Affondi con manubri (Focus Quadricipiti)" loading="lazy"><div class="cap">Affondi con manubri (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image042.gif" data-label="Split Squat bulgaro con manubri" data-search="split squat bulgaro con manubri image042.gif" title="Split Squat bulgaro con manubri (image042.gif)"><img src="image042.gif" alt="Split Squat bulgaro con manubri" loading="lazy"><div class="cap">Split Squat bulgaro con manubri</div></div>
+    <div class="tile" data-src="image043.gif" data-label="Squat su una gamba con manubri" data-search="squat su una gamba con manubri image043.gif" title="Squat su una gamba con manubri (image043.gif)"><img src="image043.gif" alt="Squat su una gamba con manubri" loading="lazy"><div class="cap">Squat su una gamba con manubri</div></div>
+    <div class="tile" data-src="image044.gif" data-label="Squat con manubri" data-search="squat con manubri image044.gif" title="Squat con manubri (image044.gif)"><img src="image044.gif" alt="Squat con manubri" loading="lazy"><div class="cap">Squat con manubri</div></div>
+    <div class="tile" data-src="image048.gif" data-label="Leg Press 45 gradi (Focus Quadricipiti)" data-search="leg press 45 gradi (focus quadricipiti) image048.gif" title="Leg Press 45 gradi (Focus Quadricipiti) (image048.gif)"><img src="image048.gif" alt="Leg Press 45 gradi (Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press 45 gradi (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image049.gif" data-label="Leg Extension alternata" data-search="leg extension alternata image049.gif" title="Leg Extension alternata (image049.gif)"><img src="image049.gif" alt="Leg Extension alternata" loading="lazy"><div class="cap">Leg Extension alternata</div></div>
+    <div class="tile" data-src="image050.gif" data-label="Leg Extension alternata (Hammer)" data-search="leg extension alternata (hammer) image050.gif" title="Leg Extension alternata (Hammer) (image050.gif)"><img src="image050.gif" alt="Leg Extension alternata (Hammer)" loading="lazy"><div class="cap">Leg Extension alternata (Hammer)</div></div>
+    <div class="tile" data-src="image051.gif" data-label="Leg Extension alternata unilaterale" data-search="leg extension alternata unilaterale image051.gif" title="Leg Extension alternata unilaterale (image051.gif)"><img src="image051.gif" alt="Leg Extension alternata unilaterale" loading="lazy"><div class="cap">Leg Extension alternata unilaterale</div></div>
+    <div class="tile" data-src="image052.gif" data-label="Leg Press alternata" data-search="leg press alternata image052.gif" title="Leg Press alternata (image052.gif)"><img src="image052.gif" alt="Leg Press alternata" loading="lazy"><div class="cap">Leg Press alternata</div></div>
+    <div class="tile" data-src="image053.gif" data-label="Leg Press orizzontale alternata" data-search="leg press orizzontale alternata image053.gif" title="Leg Press orizzontale alternata (image053.gif)"><img src="image053.gif" alt="Leg Press orizzontale alternata" loading="lazy"><div class="cap">Leg Press orizzontale alternata</div></div>
+    <div class="tile" data-src="image054.gif" data-label="V-Squat alternato su una gamba (Split)" data-search="v-squat alternato su una gamba (split) image054.gif" title="V-Squat alternato su una gamba (Split) (image054.gif)"><img src="image054.gif" alt="V-Squat alternato su una gamba (Split)" loading="lazy"><div class="cap">V-Squat alternato su una gamba (Split)</div></div>
+    <div class="tile" data-src="image055.gif" data-label="Front Squat alla macchina (Leverage)" data-search="front squat alla macchina (leverage) image055.gif" title="Front Squat alla macchina (Leverage) (image055.gif)"><img src="image055.gif" alt="Front Squat alla macchina (Leverage)" loading="lazy"><div class="cap">Front Squat alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image056.gif" data-label="Full Squat alla macchina (Leverage)" data-search="full squat alla macchina (leverage) image056.gif" title="Full Squat alla macchina (Leverage) (image056.gif)"><img src="image056.gif" alt="Full Squat alla macchina (Leverage)" loading="lazy"><div class="cap">Full Squat alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image057.gif" data-label="Hack Press alla macchina" data-search="hack press alla macchina image057.gif" title="Hack Press alla macchina (image057.gif)"><img src="image057.gif" alt="Hack Press alla macchina" loading="lazy"><div class="cap">Hack Press alla macchina</div></div>
+    <div class="tile" data-src="image058.gif" data-label="Hack Squat alla macchina" data-search="hack squat alla macchina image058.gif" title="Hack Squat alla macchina (image058.gif)"><img src="image058.gif" alt="Hack Squat alla macchina" loading="lazy"><div class="cap">Hack Squat alla macchina</div></div>
+    <div class="tile" data-src="image059.gif" data-label="Hack Squat (Focus Quadricipiti)" data-search="hack squat (focus quadricipiti) image059.gif" title="Hack Squat (Focus Quadricipiti) (image059.gif)"><img src="image059.gif" alt="Hack Squat (Focus Quadricipiti)" loading="lazy"><div class="cap">Hack Squat (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image060.gif" data-label="Leg Extension" data-search="leg extension image060.gif" title="Leg Extension (image060.gif)"><img src="image060.gif" alt="Leg Extension" loading="lazy"><div class="cap">Leg Extension</div></div>
+    <div class="tile" data-src="image061.gif" data-label="Leg extension busto indietro e tappetino sotto ginocchia" data-search="leg extension busto indietro e tappetino sotto ginocchia image061.gif" title="Leg extension busto indietro e tappetino sotto ginocchia (image061.gif)"><img src="image061.gif" alt="Leg extension busto indietro e tappetino sotto ginocchia" loading="lazy"><div class="cap">Leg extension busto indietro e tappetino sotto ginocchia</div></div>
+    <div class="tile" data-src="image062.gif" data-label="Leg Press orizzontale (Lying)" data-search="leg press orizzontale (lying) image062.gif" title="Leg Press orizzontale (Lying) (image062.gif)"><img src="image062.gif" alt="Leg Press orizzontale (Lying)" loading="lazy"><div class="cap">Leg Press orizzontale (Lying)</div></div>
+    <div class="tile" data-src="image063.gif" data-label="Leg Press orizzontale (Hammer)" data-search="leg press orizzontale (hammer) image063.gif" title="Leg Press orizzontale (Hammer) (image063.gif)"><img src="image063.gif" alt="Leg Press orizzontale (Hammer)" loading="lazy"><div class="cap">Leg Press orizzontale (Hammer)</div></div>
+    <div class="tile" data-src="image064.gif" data-label="Affondi indietro alla macchina (Leverage)" data-search="affondi indietro alla macchina (leverage) image064.gif" title="Affondi indietro alla macchina (Leverage) (image064.gif)"><img src="image064.gif" alt="Affondi indietro alla macchina (Leverage)" loading="lazy"><div class="cap">Affondi indietro alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image065.gif" data-label="Leg Press seduto" data-search="leg press seduto image065.gif" title="Leg Press seduto (image065.gif)"><img src="image065.gif" alt="Leg Press seduto" loading="lazy"><div class="cap">Leg Press seduto</div></div>
+    <div class="tile" data-src="image066.gif" data-label="Leg Press seduto (Hammer - Focus Quadricipiti)" data-search="leg press seduto (hammer - focus quadricipiti) image066.gif" title="Leg Press seduto (Hammer - Focus Quadricipiti) (image066.gif)"><img src="image066.gif" alt="Leg Press seduto (Hammer - Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press seduto (Hammer - Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image067.gif" data-label="Leg Press orizzontale una gamba" data-search="leg press orizzontale una gamba image067.gif" title="Leg Press orizzontale una gamba (image067.gif)"><img src="image067.gif" alt="Leg Press orizzontale una gamba" loading="lazy"><div class="cap">Leg Press orizzontale una gamba</div></div>
+    <div class="tile" data-src="image068.gif" data-label="Leg Press una gamba" data-search="leg press una gamba image068.gif" title="Leg Press una gamba (image068.gif)"><img src="image068.gif" alt="Leg Press una gamba" loading="lazy"><div class="cap">Leg Press una gamba</div></div>
+    <div class="tile" data-src="image069.gif" data-label="Split Squat bulgaro alla macchina (Leverage)" data-search="split squat bulgaro alla macchina (leverage) image069.gif" title="Split Squat bulgaro alla macchina (Leverage) (image069.gif)"><img src="image069.gif" alt="Split Squat bulgaro alla macchina (Leverage)" loading="lazy"><div class="cap">Split Squat bulgaro alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image070.gif" data-label="V-Squat una gamba (Split - Focus Quadricipiti)" data-search="v-squat una gamba (split - focus quadricipiti) image070.gif" title="V-Squat una gamba (Split - Focus Quadricipiti) (image070.gif)"><img src="image070.gif" alt="V-Squat una gamba (Split - Focus Quadricipiti)" loading="lazy"><div class="cap">V-Squat una gamba (Split - Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image071.gif" data-label="V-Squat una gamba (Focus Quadricipiti)" data-search="v-squat una gamba (focus quadricipiti) image071.gif" title="V-Squat una gamba (Focus Quadricipiti) (image071.gif)"><img src="image071.gif" alt="V-Squat una gamba (Focus Quadricipiti)" loading="lazy"><div class="cap">V-Squat una gamba (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image072.gif" data-label="Affondi indietro al Multipower" data-search="affondi indietro al multipower image072.gif" title="Affondi indietro al Multipower (image072.gif)"><img src="image072.gif" alt="Affondi indietro al Multipower" loading="lazy"><div class="cap">Affondi indietro al Multipower</div></div>
+    <div class="tile" data-src="image073.gif" data-label="Split Squat bulgaro al Multipower" data-search="split squat bulgaro al multipower image073.gif" title="Split Squat bulgaro al Multipower (image073.gif)"><img src="image073.gif" alt="Split Squat bulgaro al Multipower" loading="lazy"><div class="cap">Split Squat bulgaro al Multipower</div></div>
+    <div class="tile" data-src="image074.gif" data-label="Split Squat al Multipower" data-search="split squat al multipower image074.gif" title="Split Squat al Multipower (image074.gif)"><img src="image074.gif" alt="Split Squat al Multipower" loading="lazy"><div class="cap">Split Squat al Multipower</div></div>
+    <div class="tile" data-src="image075.gif" data-label="Squat al Multipower (Focus Quadricipiti)" data-search="squat al multipower (focus quadricipiti) image075.gif" title="Squat al Multipower (Focus Quadricipiti) (image075.gif)"><img src="image075.gif" alt="Squat al Multipower (Focus Quadricipiti)" loading="lazy"><div class="cap">Squat al Multipower (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image076.gif" data-label="V-Squat (Split)" data-search="v-squat (split) image076.gif" title="V-Squat (Split) (image076.gif)"><img src="image076.gif" alt="V-Squat (Split)" loading="lazy"><div class="cap">V-Squat (Split)</div></div>
+    <div class="tile" data-src="image077.gif" data-label="Squat caricabile (Plate Loaded 2)" data-search="squat caricabile (plate loaded 2) image077.gif" title="Squat caricabile (Plate Loaded 2) (image077.gif)"><img src="image077.gif" alt="Squat caricabile (Plate Loaded 2)" loading="lazy"><div class="cap">Squat caricabile (Plate Loaded 2)</div></div>
+    <div class="tile" data-src="image078.gif" data-label="Squat alla macchina (Leverage - Focus Quadricipiti)" data-search="squat alla macchina (leverage - focus quadricipiti) image078.gif" title="Squat alla macchina (Leverage - Focus Quadricipiti) (image078.gif)"><img src="image078.gif" alt="Squat alla macchina (Leverage - Focus Quadricipiti)" loading="lazy"><div class="cap">Squat alla macchina (Leverage - Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image079.gif" data-label="Squat caricabile (Plate Loaded - Focus Quadricipiti)" data-search="squat caricabile (plate loaded - focus quadricipiti) image079.gif" title="Squat caricabile (Plate Loaded - Focus Quadricipiti) (image079.gif)"><img src="image079.gif" alt="Squat caricabile (Plate Loaded - Focus Quadricipiti)" loading="lazy"><div class="cap">Squat caricabile (Plate Loaded - Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image080.gif" data-label="V-Squat (Focus Quadricipiti)" data-search="v-squat (focus quadricipiti) image080.gif" title="V-Squat (Focus Quadricipiti) (image080.gif)"><img src="image080.gif" alt="V-Squat (Focus Quadricipiti)" loading="lazy"><div class="cap">V-Squat (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image081.gif" data-label="Squat con Safety Bar" data-search="squat con safety bar image081.gif" title="Squat con Safety Bar (image081.gif)"><img src="image081.gif" alt="Squat con Safety Bar" loading="lazy"><div class="cap">Squat con Safety Bar</div></div>
+    <div class="tile" data-src="image082.gif" data-label="Squat con Safety Bar (B)" data-search="squat con safety bar (b) image082.gif" title="Squat con Safety Bar (B) (image082.gif)"><img src="image082.gif" alt="Squat con Safety Bar (B)" loading="lazy"><div class="cap">Squat con Safety Bar (B)</div></div>
+    <div class="tile" data-src="image083.gif" data-label="Squat con Safety Bar (C)" data-search="squat con safety bar (c) image083.gif" title="Squat con Safety Bar (C) (image083.gif)"><img src="image083.gif" alt="Squat con Safety Bar (C)" loading="lazy"><div class="cap">Squat con Safety Bar (C)</div></div>
+    <div class="tile" data-src="image084.gif" data-label="Sissy Squat alla panca (Apparatus)" data-search="sissy squat alla panca (apparatus) image084.gif" title="Sissy Squat alla panca (Apparatus) (image084.gif)"><img src="image084.gif" alt="Sissy Squat alla panca (Apparatus)" loading="lazy"><div class="cap">Sissy Squat alla panca (Apparatus)</div></div>
+    <div class="tile" data-src="image085.gif" data-label="Leg Press 45 gradi una gamba (Focus Quadricipiti)" data-search="leg press 45 gradi una gamba (focus quadricipiti) image085.gif" title="Leg Press 45 gradi una gamba (Focus Quadricipiti) (image085.gif)"><img src="image085.gif" alt="Leg Press 45 gradi una gamba (Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press 45 gradi una gamba (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image086.gif" data-label="Leg Press 45 gradi alternata (Focus Quadricipiti)" data-search="leg press 45 gradi alternata (focus quadricipiti) image086.gif" title="Leg Press 45 gradi alternata (Focus Quadricipiti) (image086.gif)"><img src="image086.gif" alt="Leg Press 45 gradi alternata (Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press 45 gradi alternata (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image087.gif" data-label="Hack Squat una gamba (Focus Quadricipiti)" data-search="hack squat una gamba (focus quadricipiti) image087.gif" title="Hack Squat una gamba (Focus Quadricipiti) (image087.gif)"><img src="image087.gif" alt="Hack Squat una gamba (Focus Quadricipiti)" loading="lazy"><div class="cap">Hack Squat una gamba (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image088.gif" data-label="Leg Press orizzontale caricabile una gamba (Focus Quadricipiti)" data-search="leg press orizzontale caricabile una gamba (focus quadricipiti) image088.gif" title="Leg Press orizzontale caricabile una gamba (Focus Quadricipiti) (image088.gif)"><img src="image088.gif" alt="Leg Press orizzontale caricabile una gamba (Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press orizzontale caricabile una gamba (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image089.gif" data-label="Leg Press orizzontale una gamba (Focus Quadricipiti)" data-search="leg press orizzontale una gamba (focus quadricipiti) image089.gif" title="Leg Press orizzontale una gamba (Focus Quadricipiti) (image089.gif)"><img src="image089.gif" alt="Leg Press orizzontale una gamba (Focus Quadricipiti)" loading="lazy"><div class="cap">Leg Press orizzontale una gamba (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image090.gif" data-label="Leg Press orizzontale singola caricabile" data-search="leg press orizzontale singola caricabile image090.gif" title="Leg Press orizzontale singola caricabile (image090.gif)"><img src="image090.gif" alt="Leg Press orizzontale singola caricabile" loading="lazy"><div class="cap">Leg Press orizzontale singola caricabile</div></div>
+    <div class="tile" data-src="image091.gif" data-label="Affondi indietro una gamba" data-search="affondi indietro una gamba image091.gif" title="Affondi indietro una gamba (image091.gif)"><img src="image091.gif" alt="Affondi indietro una gamba" loading="lazy"><div class="cap">Affondi indietro una gamba</div></div>
+    <div class="tile" data-src="image092.gif" data-label="Hack Press seduto una gamba" data-search="hack press seduto una gamba image092.gif" title="Hack Press seduto una gamba (image092.gif)"><img src="image092.gif" alt="Hack Press seduto una gamba" loading="lazy"><div class="cap">Hack Press seduto una gamba</div></div>
+    <div class="tile" data-src="image093.gif" data-label="Leg Press 45 gradi una gamba" data-search="leg press 45 gradi una gamba image093.gif" title="Leg Press 45 gradi una gamba (image093.gif)"><img src="image093.gif" alt="Leg Press 45 gradi una gamba" loading="lazy"><div class="cap">Leg Press 45 gradi una gamba</div></div>
+    <div class="tile" data-src="image094.gif" data-label="Hack Squat una gamba" data-search="hack squat una gamba image094.gif" title="Hack Squat una gamba (image094.gif)"><img src="image094.gif" alt="Hack Squat una gamba" loading="lazy"><div class="cap">Hack Squat una gamba</div></div>
+    <div class="tile" data-src="image095.gif" data-label="Squat una gamba alla macchina (Leverage)" data-search="squat una gamba alla macchina (leverage) image095.gif" title="Squat una gamba alla macchina (Leverage) (image095.gif)"><img src="image095.gif" alt="Squat una gamba alla macchina (Leverage)" loading="lazy"><div class="cap">Squat una gamba alla macchina (Leverage)</div></div>
+    <div class="tile" data-src="image096.gif" data-label="Front Squat al Multipower" data-search="front squat al multipower image096.gif" title="Front Squat al Multipower (image096.gif)"><img src="image096.gif" alt="Front Squat al Multipower" loading="lazy"><div class="cap">Front Squat al Multipower</div></div>
+    <div class="tile" data-src="image097.gif" data-label="Front Squat al Multipower (Focus Quadricipiti)" data-search="front squat al multipower (focus quadricipiti) image097.gif" title="Front Squat al Multipower (Focus Quadricipiti) (image097.gif)"><img src="image097.gif" alt="Front Squat al Multipower (Focus Quadricipiti)" loading="lazy"><div class="cap">Front Squat al Multipower (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image098.gif" data-label="Hack Squat al Multipower" data-search="hack squat al multipower image098.gif" title="Hack Squat al Multipower (image098.gif)"><img src="image098.gif" alt="Hack Squat al Multipower" loading="lazy"><div class="cap">Hack Squat al Multipower</div></div>
+    <div class="tile" data-src="image099.gif" data-label="Split Squat bulgaro al Multipower" data-search="split squat bulgaro al multipower image099.gif" title="Split Squat bulgaro al Multipower (image099.gif)"><img src="image099.gif" alt="Split Squat bulgaro al Multipower" loading="lazy"><div class="cap">Split Squat bulgaro al Multipower</div></div>
+    <div class="tile" data-src="image100.gif" data-label="Split Squat al Multipower" data-search="split squat al multipower image100.gif" title="Split Squat al Multipower (image100.gif)"><img src="image100.gif" alt="Split Squat al Multipower" loading="lazy"><div class="cap">Split Squat al Multipower</div></div>
+    <div class="tile" data-src="image101.gif" data-label="Squat al Multipower (Focus Quadricipiti)" data-search="squat al multipower (focus quadricipiti) image101.gif" title="Squat al Multipower (Focus Quadricipiti) (image101.gif)"><img src="image101.gif" alt="Squat al Multipower (Focus Quadricipiti)" loading="lazy"><div class="cap">Squat al Multipower (Focus Quadricipiti)</div></div>
+    <div class="tile" data-src="image102.gif" data-label="Sissy Squat zavorrato" data-search="sissy squat zavorrato image102.gif" title="Sissy Squat zavorrato (image102.gif)"><img src="image102.gif" alt="Sissy Squat zavorrato" loading="lazy"><div class="cap">Sissy Squat zavorrato</div></div>
+    <div class="tile" data-src="image103.gif" data-label="Sissy Squat alla panca zavorrato" data-search="sissy squat alla panca zavorrato image103.gif" title="Sissy Squat alla panca zavorrato (image103.gif)"><img src="image103.gif" alt="Sissy Squat alla panca zavorrato" loading="lazy"><div class="cap">Sissy Squat alla panca zavorrato</div></div>
+    <div class="tile" data-src="image104.gif" data-label="Squat zavorrato (con cintura)" data-search="squat zavorrato (con cintura) image104.gif" title="Squat zavorrato (con cintura) (image104.gif)"><img src="image104.gif" alt="Squat zavorrato (con cintura)" loading="lazy"><div class="cap">Squat zavorrato (con cintura)</div></div>
+    <div class="tile" data-src="image105.gif" data-label="Squat con bilanciere (Setup)" data-search="squat con bilanciere (setup) image105.gif" title="Squat con bilanciere (Setup) (image105.gif)"><img src="image105.gif" alt="Squat con bilanciere (Setup)" loading="lazy"><div class="cap">Squat con bilanciere (Setup)</div></div>
+    <div class="tile" data-src="image106.gif" data-label="Squat con bilanciere (esecuzione completa)" data-search="squat con bilanciere (esecuzione completa) image106.gif" title="Squat con bilanciere (esecuzione completa) (image106.gif)"><img src="image106.gif" alt="Squat con bilanciere (esecuzione completa)" loading="lazy"><div class="cap">Squat con bilanciere (esecuzione completa)</div></div>
+    <div class="tile" data-src="image107.gif" data-label="Squat con bilanciere (vista laterale)" data-search="squat con bilanciere (vista laterale) image107.gif" title="Squat con bilanciere (vista laterale) (image107.gif)"><img src="image107.gif" alt="Squat con bilanciere (vista laterale)" loading="lazy"><div class="cap">Squat con bilanciere (vista laterale)</div></div>
+    <div class="tile" data-src="InclineSquat.gif" data-label="Squat inclinato" data-search="squat inclinato inclinesquat.gif" title="Squat inclinato (InclineSquat.gif)"><img src="InclineSquat.gif" alt="Squat inclinato" loading="lazy"><div class="cap">Squat inclinato</div></div>
+    <div class="tile" data-src="PendulumSquat.jpg" data-label="Pendulum Squat" data-search="pendulum squat pendulumsquat.jpg" title="Pendulum Squat (PendulumSquat.jpg)"><img src="PendulumSquat.jpg" alt="Pendulum Squat" loading="lazy"><div class="cap">Pendulum Squat</div></div>
+    <div class="tile" data-src="PistolSedia.gif" data-label="Pistol Squat assistito con sedia" data-search="pistol squat assistito con sedia pistolsedia.gif" title="Pistol Squat assistito con sedia (PistolSedia.gif)"><img src="PistolSedia.gif" alt="Pistol Squat assistito con sedia" loading="lazy"><div class="cap">Pistol Squat assistito con sedia</div></div>
+    <div class="tile" data-src="sediamuro.jpg" data-label="Sedia al muro (Wall Sit)" data-search="sedia al muro (wall sit) sediamuro.jpg" title="Sedia al muro (Wall Sit) (sediamuro.jpg)"><img src="sediamuro.jpg" alt="Sedia al muro (Wall Sit)" loading="lazy"><div class="cap">Sedia al muro (Wall Sit)</div></div>
+    <div class="tile" data-src="SissySquatDB.gif" data-label="Sissy Squat con manubrio" data-search="sissy squat con manubrio sissysquatdb.gif" title="Sissy Squat con manubrio (SissySquatDB.gif)"><img src="SissySquatDB.gif" alt="Sissy Squat con manubrio" loading="lazy"><div class="cap">Sissy Squat con manubrio</div></div>
+    <div class="tile" data-src="SissySquatElastico.gif" data-label="Sissy Squat con elastico" data-search="sissy squat con elastico sissysquatelastico.gif" title="Sissy Squat con elastico (SissySquatElastico.gif)"><img src="SissySquatElastico.gif" alt="Sissy Squat con elastico" loading="lazy"><div class="cap">Sissy Squat con elastico</div></div>
+    <div class="tile" data-src="SquatDBLateral.gif" data-label="Squat laterale con manubrio" data-search="squat laterale con manubrio squatdblateral.gif" title="Squat laterale con manubrio (SquatDBLateral.gif)"><img src="SquatDBLateral.gif" alt="Squat laterale con manubrio" loading="lazy"><div class="cap">Squat laterale con manubrio</div></div>
+    <div class="tile" data-src="SquatFermo.gif" data-label="Squat con fermo in basso" data-search="squat con fermo in basso squatfermo.gif" title="Squat con fermo in basso (SquatFermo.gif)"><img src="SquatFermo.gif" alt="Squat con fermo in basso" loading="lazy"><div class="cap">Squat con fermo in basso</div></div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    (function() {
+      const q = document.getElementById('q');
+      const cnt = document.getElementById('cnt');
+      const toast = document.getElementById('toast');
+      const gallery = document.getElementById('gallery');
+      const localBase = gallery.getAttribute('data-local-base') || '';
+      const tiles = Array.from(document.querySelectorAll('.tile'));
+      const total = tiles.length;
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const rel = tile.getAttribute('data-src') || '';
+          const label = tile.getAttribute('data-label') || rel;
+          let fullUrl = rel;
+          try {
+            if (window.location.protocol === 'file:') {
+              fullUrl = new URL(rel, window.location.href).href;
+            } else if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && localBase) {
+              fullUrl = localBase + encodeURIComponent(rel).replace(/%2F/gi, '/');
+            } else {
+              fullUrl = new URL(rel, window.location.href).href;
+            }
+          } catch (e) {}
+          copyText(fullUrl).then(() => {
+            tiles.forEach(t => t.classList.remove('copied'));
+            tile.classList.add('copied');
+            showToast('Copiato: ' + label);
+            setTimeout(() => tile.classList.remove('copied'), 1200);
+          });
+        });
+      });
+
+      function applyFilter() {
+        const term = (q.value || '').trim().toLowerCase();
+        let shown = 0;
+        tiles.forEach(tile => {
+          const hay = (tile.getAttribute('data-search') || '');
+          const match = !term || hay.indexOf(term) !== -1;
+          tile.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        cnt.textContent = shown + ' / ' + total;
+      }
+
+      q.addEventListener('input', applyFilter);
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { q.value = ''; applyFilter(); q.blur(); }
+      });
+    })();
+  </script>
 </body>
 </html>
